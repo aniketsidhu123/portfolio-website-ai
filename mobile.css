@@ -1,119 +1,235 @@
-/* In the touch layout, let the picture size the row before the form.
-   The two words sit outside the frame until its edges reach them. */
-@media (max-width: 760px), (pointer: coarse) and (max-width: 1100px), (max-height: 540px) {
-  .contact-stage {
-    --photo-height: min(56.25vw, 68svh);
-    display: block;
-    min-height: 0;
-    background: linear-gradient(var(--paper) var(--photo-height), #171717 var(--photo-height));
-    view-timeline-name: --chess-entry;
+/* Keep the real page as the only scroll surface. A phone's browser bars can
+   retract while scrolling, so the artwork covers the large viewport while
+   the animation distances stay relative to the small viewport. */
+@media (max-width: 900px), (pointer: coarse), (max-height: 540px) {
+  .nav {
+    padding-block: clamp(14px, 3vw, 26px);
   }
-  .contact-stage .chess {
-    display: block;
-    position: relative;
-    inset: auto;
-    width: 100%;
-    height: var(--photo-height);
-    clip-path: none;
+  .nav nav {
+    gap: 16px;
   }
-  .contact-stage .chess img {
-    position: static;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: center 57%;
-    filter: none;
-    transform: scale(0.57);
-  }
-  .contact-stage .chess::after {
-    display: none;
-  }
-  .contact-stage .cook {
-    display: flex;
-    inset: 0 2.5% auto;
-    width: auto;
-    height: var(--photo-height);
-    align-items: center;
-    font-size: 5.9vw;
-    /* The desktop scroll handler leaves its last opacity on rotation. */
-    opacity: 1 !important;
-  }
-  .contact-stage .contact-inner {
-    width: 88%;
-    margin-inline: auto;
-    padding-block: clamp(32px, 8vw, 76px);
-  }
-  .contact-inner input,
-  .contact-inner textarea,
-  .contact-inner button {
-    min-height: 44px;
-  }
+  .nav nav button,
   .contact-links a,
   .cards button,
-  .nav nav button {
-    display: flex;
-    align-items: center;
-    min-height: 42px;
+  .contact-inner input,
+  .contact-inner textarea,
+  .contact-inner button,
+  .frame-meta button {
+    min-height: 44px;
+  }
+  .contact-inner input,
+  .contact-inner textarea {
+    font-size: 16px;
+  }
+  .frame-meta button {
+    padding: 0.55em 1.4em;
+  }
+  .contact-inner {
+    display: block;
+    width: min(88%, 610px);
+    margin: auto;
+    padding: 32px 0;
+    text-shadow: 0 1px 6px #0009;
   }
   .contact-links {
-    gap: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 18px;
+    margin: 6px 0 0;
+    font-size: 14px;
   }
-  @supports (animation-timeline: view()) {
-    @media (prefers-reduced-motion: no-preference) {
-      .contact-stage .chess img,
-      .contact-stage .cook span {
-        animation: mobile-chess-zoom linear both;
-        animation-timeline: --chess-entry;
-        animation-range: entry 0px entry calc(var(--photo-height) * 1.25);
-      }
-      .contact-stage .cook span {
-        animation-name: mobile-chess-title;
-      }
-      .cards article {
-        animation: mobile-card-rise linear both;
-        animation-timeline: view();
-        animation-range: entry 0% entry 35%;
-      }
+  #detail-form-status {
+    min-height: 0;
+    margin-top: 9px;
+  }
+  .signature {
+    font-size: 18.5vw;
+  }
+  #detail-chat-input {
+    font-size: 16px;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .hero {
+      height: 100svh;
+      min-height: 0;
+      overflow: visible;
+    }
+    .opening-track {
+      margin-bottom: -44svh;
+    }
+    #work {
+      height: calc(var(--work-height, 751svh) + 100lvh - 100svh);
+    }
+    .work-stage {
+      height: 100lvh;
+    }
+    /* The project strip has no floating targets over the touch area. */
+    .reel-meta,
+    .reel-controls,
+    .exit {
+      display: none;
+    }
+    #frames {
+      width: min(92vw, 142svh);
+    }
+    .frame {
+      margin: 0;
+      aspect-ratio: auto;
+    }
+    .frame-meta h3 {
+      font-size: clamp(19px, 5.5vw, 35px);
+    }
+    .frame small {
+      font-size: clamp(9px, 2.1vw, 12px);
+      left: 7%;
+    }
+    .statement .pending {
+      filter: blur(4px);
+    }
+    .statement div {
+      transition: opacity 0.5s, transform 0.8s var(--ease), filter 0.5s;
+    }
+    .section-mark {
+      text-transform: uppercase;
+      font-size: clamp(10px, 2.4vw, 14px);
+      gap: 4vw;
+    }
+    .section-mark::before {
+      content: '';
+      flex: 1;
+      border-top: 1px solid var(--line);
+    }
+    .section-mark span {
+      display: none;
+    }
+    #expertise {
+      height: calc(255svh + var(--extra-travel, 0px));
+    }
+    .expert-stage h2 {
+      position: absolute;
+      top: 9svh;
+      left: 3vw;
+      padding: 0;
+      font-size: min(23vw, 26svh);
+      line-height: 1;
+    }
+    .cards {
+      inset: 12svh 3vw auto;
+      gap: clamp(5px, 1.4vw, 12px);
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .cards article {
+      min-height: min(35svh, 78vw);
+      padding: clamp(9px, 2.5vw, 21px);
+      background: linear-gradient(#f5f3eec7, #f5f3ee99 35%, #f5f3ee61);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+    }
+    .cards h3 {
+      font-size: clamp(18px, 5.3vw, 33px);
+      letter-spacing: -0.04em;
+    }
+    .cards small {
+      display: none;
+    }
+    .cards p {
+      width: 100%;
+      margin: 10px 0;
+      font-size: clamp(13px, 3.15vw, 18px);
+      line-height: 1.25;
+    }
+    .cards img,
+    .mini-teach {
+      position: static;
+      margin-top: auto;
+      align-self: flex-end;
+      width: min(73%, 19svh);
+      height: auto;
+      aspect-ratio: 16 / 9;
+      font-size: min(10vw, 7svh);
+    }
+    .cards button {
+      order: 1;
+      margin: 0 0 -6px;
+      font-size: clamp(13px, 3.2vw, 16px);
+    }
+    /* The form determines the stage's minimum height. The extra runway
+       lets a tall form scroll past the keyboard after its reveal. */
+    #contact {
+      height: auto;
+      margin-top: -20svh;
+    }
+    #contact::after {
+      content: '';
+      display: block;
+      height: 145svh;
+    }
+    .contact-stage {
+      display: grid;
+      height: auto;
+      min-height: 100lvh;
+      background: transparent;
+    }
+    .contact-stage .chess {
+      display: grid;
+      position: absolute;
+      inset: 0;
+      aspect-ratio: auto;
+    }
+    .contact-stage .chess img {
+      position: static;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+    }
+    .contact-stage .chess::after {
+      opacity: var(--shade, 0);
+      background: linear-gradient(110deg, #090909, #141414ba);
+    }
+    .cook {
+      width: 94%;
+      font-size: 6vw;
+    }
+    .contact-inner {
+      position: relative;
+      z-index: 1;
+    }
+    .contact-inner h2 {
+      font-size: clamp(38px, 13vw, 72px);
+      margin-bottom: 0.3em;
+    }
+    .contact-inner label {
+      font-size: 14px;
+    }
+    footer.wrap {
+      margin: 6vw 3vw 0;
+      padding: 8vw 5vw 0;
+      border-radius: 20px 20px 0 0;
+      background: #eeebe5;
+    }
+    .foot-lead p {
+      font: 400 clamp(21px, 5.9vw, 34px)/1.13 Georgia, serif;
+    }
+    .columns {
+      margin: 10vw 0;
+      gap: 22px 12px;
+    }
+    .columns a, .columns button {
+      line-height: 1.8;
+    }
+    .columns nav:last-of-type a {
+      background: var(--paper);
+      border-radius: 30px;
+      padding: 3px 12px;
+    }
+    .signature {
+      font-size: 17vw;
+      text-align: center;
     }
   }
 }
-@keyframes mobile-chess-zoom {
-  0% {
-    transform: scale(0.26);
-  }
-  38%,
-  74% {
-    transform: scale(0.57);
-  }
-  100% {
-    transform: scale(1);
-  }
-}
-@keyframes mobile-chess-title {
-  0%,
-  23%,
-  74%,
-  100% {
-    opacity: 0;
-  }
-  38%,
-  65% {
-    opacity: 1;
-  }
-}
-@keyframes mobile-card-rise {
-  from {
-    opacity: 0.25;
-    transform: translateY(24px);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
-
 @media (max-width: 700px) {
-  /* Match the positions of the two wordmark layers as the screen narrows. */
   .name {
     width: 94vw;
     left: -48.5vw;
@@ -121,17 +237,14 @@
   .name.outline {
     left: calc(50% - 48.5vw);
   }
-  .nav {
-    padding-block: 14px;
-  }
   .nav .identity > span + span {
     display: inline;
   }
-  .nav nav {
-    gap: 16px;
+  .contact-links a:first-child {
+    flex-basis: 100%;
   }
-  .cards h3 {
-    font-size: clamp(30px, 9vw, 37px);
+  .contact-inner button {
+    margin-top: 0;
   }
 }
 @media (max-width: 350px) {
@@ -139,39 +252,84 @@
     display: none;
   }
 }
+@media (orientation: portrait) and (max-width: 900px), (orientation: portrait) and (pointer: coarse) {
+  @media (prefers-reduced-motion: no-preference) {
+    #intro .eyes {
+      font-size: 18vw;
+      gap: 1.15em;
+    }
+    .composition {
+      --size: min(76vw, 48svh);
+      --baseline: calc(var(--size) * 0.33);
+      top: 52%;
+    }
+    .cue {
+      top: calc(var(--size) * -0.5 - 4.9em);
+      left: calc(var(--size) * -0.5);
+    }
+    .cue span {
+      display: none;
+    }
+    #work {
+      margin-top: -33svh;
+    }
+    .capsule {
+      top: 56%;
+      height: 37svh;
+      width: min(23vw, 14svh);
+    }
+    .capsule h2 {
+      font-size: min(10vw, 6.4svh);
+    }
+    .reel {
+      --frame-h: clamp(42svh, 54vw + 124px, 63svh);
+    }
+    #frames {
+      width: 96%;
+    }
+    .frame .art {
+      height: calc(100% - 108px);
+      bottom: auto;
+    }
+    .frame .art::after {
+      background: linear-gradient(transparent 82%, #111);
+    }
+    .frame {
+      background: #111;
+    }
+    .frame .art canvas {
+      object-fit: contain;
+    }
+    .frame-meta {
+      bottom: 16px;
+      left: 5%;
+      right: 5%;
+    }
+    .frame-meta h3 {
+      font-size: clamp(18px, 5.5vw, 31px);
+    }
+    .frame-meta button {
+      font-size: 13px;
+      margin-top: 10px;
+    }
+    /* Extend the blurred room above and below the wide photo on tall
+       screens, keeping both players visible behind the form. */
+    .chess::before {
+      content: '';
+      position: absolute;
+      inset: -20px;
+      background: center / cover url(assets/chess.webp);
+      filter: blur(16px);
+      opacity: var(--room, 0);
+    }
+    .contact-stage .chess img {
+      mask-image: linear-gradient(transparent, #000 var(--feather, 0%), #000 calc(100% - var(--feather, 0%)), transparent);
+    }
+  }
+}
 @media (orientation: landscape) and (max-height: 540px) {
-  .hero {
-    min-height: 0;
-    height: max(100svh, 71vw);
-    overflow: clip;
-  }
-  .composition {
-    --size: 34vw;
-    top: 49%;
-  }
-  .cue {
-    top: -1.6em;
-    left: calc(var(--size) * -0.5 - 5.7em);
-    font-size: 11px;
-  }
-  .cue span {
-    position: static;
-    margin-top: 4px;
-  }
-  .name svg {
-    height: auto;
-  }
-  .name text {
-    transform: none;
-  }
   .nav {
-    padding-block: 8px;
-  }
-  .contact-stage .contact-inner {
-    padding-block: 16px 28px;
-  }
-  .contact-inner h2 {
-    font-size: 11svh;
+    padding-block: 6px;
   }
   #menu {
     padding-block: 14px;
@@ -182,5 +340,84 @@
   }
   #menu nav > * {
     font-size: min(8vw, 11svh);
+  }
+  .contact-inner h2 {
+    font-size: 11svh;
+  }
+  .contact-inner {
+    padding-block: 16px 26px;
+  }
+}
+@media (orientation: landscape) and (max-width: 900px), (orientation: landscape) and (pointer: coarse), (orientation: landscape) and (max-height: 540px) {
+  @media (prefers-reduced-motion: no-preference) {
+    .composition {
+      --size: min(36vw, 54svh);
+      --baseline: calc(var(--size) * 0.265);
+      top: 51%;
+    }
+    .cue {
+      top: -1.6em;
+      left: calc(var(--size) * -0.5 - 5em);
+      font-size: 11px;
+    }
+    .cue span {
+      display: none;
+    }
+    .name svg {
+      height: auto;
+    }
+    .name text {
+      transform: none;
+    }
+    .frame .art {
+      height: 100%;
+    }
+    .frame .art:after {
+      background: linear-gradient(transparent 55%, #080808e6);
+    }
+    .frame-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      bottom: 4%;
+      gap: 10px;
+    }
+    .frame-meta h3 {
+      text-align: left;
+      font-size: clamp(18px, 5svh, 32px);
+    }
+    .frame-meta button {
+      flex-shrink: 0;
+      margin-top: 0;
+      background-color: #10101080;
+    }
+    .cards {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0.65vw;
+    }
+    .cards article {
+      padding: clamp(7px, 1.45vw, 20px);
+      min-height: 67svh;
+    }
+    .cards h3 {
+      font-size: clamp(17px, 2.45vw, 32px);
+    }
+    .cards p {
+      font-size: clamp(12px, 1.55vw, 16px);
+    }
+    #detail-contact-form {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 6px 3vw;
+    }
+    #detail-contact-form label {
+      margin: 0;
+    }
+    #detail-contact-form :is(label:has(textarea), p) {
+      grid-column: 1 / -1;
+    }
+    #detail-contact-form button {
+      justify-self: start;
+    }
   }
 }

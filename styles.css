@@ -467,7 +467,7 @@ html:has(dialog[open]) {
   position: absolute;
   inset: 0 0 -120%;
   background: linear-gradient(transparent, var(--paper) 54%, var(--paper));
-  transform: translateY(var(--wipe, 100svh));
+  transform: translateY(var(--wipe, 46%));
   pointer-events: none;
 }
 .work-stage .reel:not(.ready) :is(.reel-meta, .reel-controls, .exit) {
@@ -1536,7 +1536,7 @@ dialog[open] {
     gap: 20px;
   }
 }
-@media (max-width: 760px), (pointer: coarse), (max-height: 540px), (prefers-reduced-motion: reduce) {
+@media (prefers-reduced-motion: reduce) {
   .hero {
     min-height: 72vw;
   }

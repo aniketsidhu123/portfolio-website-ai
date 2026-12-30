@@ -13,15 +13,17 @@ The design follows the supplied desktop recording, `Video-39445.mp4`. The timest
 
 ## Interaction and accessibility
 
-The intro runs once per tab. The portrait falls back to a static photograph without WebGL. On small or touch screens the work reel becomes a vertical list and the cards stack. Reduced motion skips the intro, pinning and automatic playback. The menu, résumé, project views and assistant support Escape and return focus to their opener.
+The intro runs once per tab. The portrait follows a mouse or finger and falls back to a static photograph without WebGL. Native touch scrolling drives the same scenes as the desktop wheel. In portrait orientation, expertise cards form two rows, project captions sit below the previews and the chess scene expands into a blurred background. The layout makes room for the full contact form on short screens.
+
+Reduced motion skips the intro, pinning and automatic playback. Projects and expertise cards then appear in ordinary document order. The menu, résumé, project views and assistant support Escape and return focus to their opener.
 
 Desktop wheel input moves the document continuously. The gallery uses a single curved mask, with each project spaced by 60% of the viewport height in scroll distance. The arrows appear on pointer movement or keyboard focus. Reversing the wheel reverses the transition immediately.
 
-## Checking wheel navigation
+## Checking wheel and touch navigation
 
 With the local site running, use the mouse wheel from the opening through the footer and back. All eight projects, four expertise cards and the form should be reachable without opening the menu. Opening a project and pressing Escape should preserve the scroll position.
 
-An optional browser check is available with Chrome and Playwright installed. Run `node tests/scroll.cjs` against Flask, or `node tests/scroll.cjs http://127.0.0.1:4173/` against the Node preview. It checks both directions with standard and reduced motion using browser wheel events.
+With Chrome and Playwright installed, run `node tests/scroll.cjs` for wheel input and `node tests/touch.cjs` for phone swipes. The checks cover both directions with standard and reduced motion. They use Flask at port 5000 by default. Pass `http://127.0.0.1:4173/` as the first argument to use the Node preview instead.
 
 ## Content
 

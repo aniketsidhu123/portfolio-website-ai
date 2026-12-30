@@ -333,10 +333,11 @@
     // Peeking frames only need a still. Pause the underlying gallery while a
     // dialog is open, including when the same video is playing in detail.
     const visible = new Set();
+    let current = null;
     function updatePlayback() {
       const paused = document.hidden || motion.matches || !!document.querySelector('dialog[open]');
       for (const frame of frames.children) {
-        const playing = !paused && visible.has(frame);
+        const playing = !paused && visible.has(frame) && (!current || current === frame);
         if (frame.classList.contains('active') === playing) continue;
         frame.classList.toggle('active', playing);
         const art = frame.firstElementChild;
@@ -361,6 +362,13 @@
       dialogs.observe(dialog, { attributeFilter: ['open'] });
     motion.addEventListener('change', updatePlayback);
     document.addEventListener('visibilitychange', updatePlayback);
+    // Up to three previews fit on a phone. Keep their buttons available
+    // while reserving playback for the centred project.
+    return (frame) => {
+      if (frame === current) return;
+      current = frame;
+      updatePlayback();
+    };
   }
   window.work = { preview, gallery, demos };
 })();
