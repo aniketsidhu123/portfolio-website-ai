@@ -2,7 +2,7 @@
 
 Personal portfolio featuring selected projects, professional experience, credentials, and a Gemini-powered assistant.
 
-Built with HTML, CSS, JavaScript, and Flask. Includes an interactive 3D keyboard, animated hero, GitHub integration, and responsive layouts.
+Built with HTML, CSS, JavaScript, and Flask. Features a monochrome portrait, reversible project gallery, interactive résumé, and Formspree contact form. Public portfolio and assistant content comes from [profile.json](profile.json).
 
 [GitHub](https://github.com/aniketsidhu123) · [LinkedIn](https://www.linkedin.com/in/aniket-sidhu-9bb180373)
 
@@ -31,6 +31,12 @@ Set these environment variables, or configure them locally in the ignored `.stre
 
 Keep API keys in local configuration or hosting environment variables.
 
+To enable message delivery, create a form in Formspree, verify the recipient inbox and set `FORMSPREE_ENDPOINT` to the form URL in the local settings and Vercel. Restart Flask or redeploy after changing settings. Until then, visitors can email Aniket directly.
+
+## Updating the résumé
+
+Edit [profile.json](profile.json) and rebuild the public PDF with `python build_resume.py` in an environment with ReportLab installed. Restart Flask to refresh the assistant. Keep the original Word document and personal phone number private.
+
 ## Vercel deployment
 
 The repository includes Flask configuration, a Python version pin, and a build step that prepares approved frontend assets for Vercel's CDN.
@@ -48,6 +54,6 @@ For a live assistant check, run `.\run.bat --check-ai --no-pause`. This makes on
 
 ## Attribution
 
-Design reference: Naresh Khatri's [3D portfolio](https://github.com/Naresh-Khatri/3d-portfolio) and the GitSkins keyboard template.
+The current design follows the supplied ECHO recording. The gallery combines project media and original illustrations.
 
 See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) and [licenses](licenses/) for asset and font notices. Professional content sources are documented in [PROFILE_SOURCES.md](PROFILE_SOURCES.md).

@@ -1,6 +1,6 @@
 # Professional profile content sources
 
-Checked 14 November 2026.
+The December 2026 résumé update supersedes the earlier profile snapshot for experience, education and achievements. Public content in profile.json excludes the personal phone number. CampusCrew reported the application count for the program as a whole. The quiz award is independent of the ambassador selection.
 
 ## Sources
 

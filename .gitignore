@@ -75,6 +75,9 @@ $RECYCLE.BIN/
 .windows-build-tools/
 
 # Local archives
+Aniket*Resume*.docx
+Aniket-Sidhu-Portrait-16K-UHD.jpg
+Video-39445.mp4
 *.zip
 *.tar.gz
 *.tgz

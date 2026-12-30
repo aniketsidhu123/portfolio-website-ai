@@ -9,6 +9,7 @@ const allowed = new Map([
   ['/', ['index.html', 'text/html; charset=utf-8']],
   ['/index.html', ['index.html', 'text/html; charset=utf-8']],
   ['/styles.css', ['styles.css', 'text/css; charset=utf-8']],
+  ['/mobile.css', ['mobile.css', 'text/css; charset=utf-8']],
   ['/script.js', ['script.js', 'text/javascript; charset=utf-8']],
   ['/projects.js', ['projects.js', 'text/javascript; charset=utf-8']],
   ['/github-data.js', ['github-data.js', 'text/javascript; charset=utf-8']],
@@ -21,9 +22,21 @@ const allowed = new Map([
   ['/assets/unbounded-latin.woff2', ['assets/unbounded-latin.woff2', 'font/woff2']],
   ['/assets/key-press.mp3', ['assets/key-press.mp3', 'audio/mpeg']],
   ['/assets/key-release.mp3', ['assets/key-release.mp3', 'audio/mpeg']],
+  ['/profile.json', ['profile.json', 'application/json']],
+  ['/assets/portrait.webp', ['assets/portrait.webp', 'image/webp']],
+  ['/assets/chess.webp', ['assets/chess.webp', 'image/webp']],
+  ['/assets/exoscope.webp', ['assets/exoscope.webp', 'image/webp']],
+  ['/assets/earth.jpg', ['assets/earth.jpg', 'image/jpeg']],
+  ['/assets/workbench.jpg', ['assets/workbench.jpg', 'image/jpeg']],
+  ['/assets/palmivo.webm', ['assets/palmivo.webm', 'video/webm']],
+  ['/assets/roc.png', ['assets/roc.png', 'image/png']],
+  ['/assets/features.png', ['assets/features.png', 'image/png']],
+  ['/assets/anton.ttf', ['assets/anton.ttf', 'font/ttf']],
+  ['/assets/inter-tight.ttf', ['assets/inter-tight.ttf', 'font/ttf']],
+  ['/assets/Aniket-Sidhu-Resume.pdf', ['assets/Aniket-Sidhu-Resume.pdf', 'application/pdf']],
 ]);
 
-// A single byte range is sufficient for the local hero video's browser playback.
+// A single byte range is sufficient for the project videos’ browser playback.
 function byteRange(header, size) {
   const match = /^bytes=(\d*)-(\d*)$/.exec(header.trim());
   if (!match || (!match[1] && !match[2]) || size === 0) return null;
@@ -52,7 +65,7 @@ createServer(async (request, response) => {
   try {
     const data = await readFile(path.join(root, file[0]));
     const headers = { 'Content-Type': file[1], 'Content-Length': data.length, 'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff' };
-    if (file[1] === 'video/mp4') {
+    if (file[1].startsWith('video/')) {
       headers['Accept-Ranges'] = 'bytes';
       if (request.headers.range) {
         const range = byteRange(request.headers.range, data.length);

@@ -1,100 +1,154 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Aniket Sidhu — AI, vision & systems</title>
-  <meta name="description" content="Aniket Sidhu, B.Tech IT student at MSIT and former CodeAlpha machine learning intern. Explore my work in applied AI, computer vision and full-stack engineering.">
-  <meta name="author" content="Aniket Sidhu">
-  <meta name="theme-color" content="#030916">
-  <meta property="og:title" content="Aniket Sidhu — AI, vision & systems">
-  <meta property="og:description" content="Projects in applied AI, computer vision and full-stack engineering by Aniket Sidhu.">
-  <meta property="og:type" content="website">
-  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="preload" href="assets/unbounded-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="assets/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <meta name="theme-color" content="#f5f3ee">
+  <title>Aniket Sidhu — Software Engineering &amp; AI/ML</title>
+  <meta name="description" content="Explore Aniket Sidhu’s machine learning, computer vision and full-stack projects, experience and résumé. Based in New Delhi.">
+  <link rel="icon" href="assets/favicon.svg">
+  <link rel="preload" href="assets/inter-tight.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="preload" href="assets/portrait.webp" as="image">
   <link rel="stylesheet" href="styles.css">
-  <script src="projects.js" defer></script>
-  <script src="github-data.js" defer></script>
-  <script src="script.js" defer></script>
-  <script src="details.js" defer></script>
+  <link rel="stylesheet" href="mobile.css">
+  <script>try { if (!location.hash && !sessionStorage.getItem('seen-eyes') && !matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('opening') } catch {}</script>
+  <script defer src="github-data.js"></script>
+  <script defer src="projects.js"></script>
+  <script defer src="details.js"></script>
+  <script defer src="script.js"></script>
 </head>
 <body>
-  <a class="skip-link" href="#main">Skip to content</a>
-  <header class="site-header">
-    <a class="identity" href="#hero" aria-label="Aniket Sidhu — back to top"><img src="assets/aniket-github.png" width="36" height="36" alt=""><span>Aniket Sidhu</span></a>
-    <nav aria-label="Main navigation"><a href="#skills">Skills</a><a href="#projects">Work</a><a href="https://github.com/aniketsidhu123" target="_blank" rel="noopener noreferrer">GitHub ↗</a><a class="linkedin-link" href="https://www.linkedin.com/in/aniket-sidhu-9bb180373" target="_blank" rel="noopener noreferrer" aria-label="Aniket Sidhu on LinkedIn"><span class="linkedin-label">LinkedIn ↗</span><span class="linkedin-mark" aria-hidden="true">in</span></a></nav>
+  <button id="intro" aria-label="Skip intro">
+    <span class="eyes" aria-hidden="true"><i></i><i></i></span>
+  </button>
+  <a href="#about" class="skip">Skip to biography</a>
+  <header class="nav">
+    <a class="identity" href="#home" aria-label="Aniket Sidhu, home"><span class="eyes" aria-hidden="true"><i></i><i></i></span><span>Aniket Sidhu</span></a>
+    <nav aria-label="Quick links">
+      <a href="https://github.com/aniketsidhu123" target="_blank" rel="noopener">GitHub ↗</a>
+      <a href="https://www.linkedin.com/in/aniket-sidhu-9bb180373" target="_blank" rel="noopener">LinkedIn ↗</a>
+      <button data-panel="resume">Résumé</button>
+      <button id="menu-open" aria-controls="menu" aria-expanded="false">Menu <i class="burger"></i></button>
+    </nav>
   </header>
-  <main id="main">
-    <section class="hero" id="hero" aria-labelledby="hero-title">
-      <div class="hero-scene" aria-hidden="true"><video id="hero-video" muted loop playsinline preload="none" poster="assets/signal-scene-poster.jpg"><source data-src="assets/signal-scene.mp4" type="video/mp4"></video></div>
-      <div class="hero-layout">
-        <div class="hero-copy">
-          <p class="eyebrow">Hi, I am</p>
-          <h1 id="hero-title">Aniket<br>Sidhu<span>.</span></h1>
-          <p class="hero-bio">I’m a B.Tech IT student at MSIT building with applied AI, computer vision, and full-stack engineering.</p>
-          <a class="pill-button hero-action" href="https://github.com/aniketsidhu123" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M9 19c-4.3 1.3-4.3-2.2-6-2.7M15 22v-3.9a3.4 3.4 0 0 0-.9-2.7c3.1-.3 6.4-1.5 6.4-7a5.5 5.5 0 0 0-1.5-3.8c.2-1.1.2-2.2-.1-3.3 0 0-1.2-.4-3.9 1.4a13.4 13.4 0 0 0-7 0C5.3.9 4.1 1.3 4.1 1.3c-.4 1.1-.4 2.2-.1 3.3A5.5 5.5 0 0 0 2.5 8.4c0 5.5 3.3 6.7 6.4 7a3.4 3.4 0 0 0-.9 2.7V22"/></svg>View GitHub</a>
-        </div>
-      </div>
-      <div class="keyboard-stage" aria-label="Interactive skills keyboard">
-        <div class="keyboard-shell"><div class="keyboard-grid" id="keyboard-grid">
-          <button type="button" class="keyboard-key" data-signal="JavaScript" style="--key-color:#f0db4f" aria-pressed="false"><span>JAVASCRIPT</span><small>JavaScript</small></button>
-          <button type="button" class="keyboard-key" data-signal="Python" style="--key-color:#77b3ed" aria-pressed="false"><span>PYTHON</span><small>Python</small></button>
-          <button type="button" class="keyboard-key" data-signal="CSS" style="--key-color:#a78bfa" aria-pressed="false"><span>CSS</span><small>CSS</small></button>
-          <button type="button" class="keyboard-key" data-signal="HTML" style="--key-color:#f28a6f" aria-pressed="false"><span>HTML</span><small>HTML</small></button>
-          <button type="button" class="keyboard-key" data-signal="Batchfile" style="--key-color:#91c9a1" aria-pressed="false"><span>BATCHFILE</span><small>Batchfile</small></button>
-          <button type="button" class="keyboard-key" data-signal="GitHub" style="--key-color:#f5f7ff" aria-pressed="false"><span>GITHUB</span><small>GitHub</small></button>
-        </div></div>
-        <div class="keyboard-copy"><div class="keyboard-copy-heading"><strong id="signal-title">Hands-on stack</strong><button class="sound-toggle" id="sound-toggle" type="button" aria-label="Mute keyboard sounds" aria-pressed="true" title="Mute keyboard sounds">♪</button></div><span id="signal-description" aria-live="polite">Tap a key to explore the signal</span></div>
-      </div>
-      <button class="scene-control" id="scene-control" type="button" hidden><span aria-hidden="true">Ⅱ</span> Pause scene</button>
-    </section>
-    <div class="portfolio-flow">
-      <section class="section signal-section" id="skills" aria-labelledby="skills-title">
-        <div class="signal-layout"><div><p class="eyebrow">01 / Language signals</p><h2 id="skills-title">A stack<br>you can<br>see.</h2><p class="lede">The keys are a living index of Aniket Sidhu's public work. Select a signal in the hero, then follow the trail into the projects below.</p></div>
-          <div class="signal-card"><div class="signal-card-heading"><span>Detected from GitHub</span><span>6 signals</span></div><div class="signal-list" id="signal-list"><button data-signal="JavaScript">JavaScript</button><button data-signal="Python">Python</button><button data-signal="CSS">CSS</button><button data-signal="HTML">HTML</button><button data-signal="Batchfile">Batchfile</button><button data-signal="GitHub">GitHub</button></div><p class="signal-note" id="signal-note" aria-live="polite"></p></div>
-        </div>
-        <dl class="resume-stack" aria-label="Technical skills">
-          <div><dt>Languages</dt><dd>Python, JavaScript, TypeScript, HTML, CSS</dd></div>
-          <div><dt>AI and machine learning</dt><dd>PyTorch, TensorFlow/Keras, scikit-learn, XGBoost, SHAP, OpenCV, YOLOv8, Gemini API, Claude API, RAG</dd></div>
-          <div><dt>Web and APIs</dt><dd>React, Vite, Node.js, Express, FastAPI, Flask, Streamlit, Tailwind CSS, Three.js</dd></div>
-          <div><dt>Data and tooling</dt><dd>Pandas, NumPy, Beautiful Soup, Jupyter, Docker, Git, GitHub Actions, REST APIs</dd></div>
-        </dl>
-      </section>
-      <section class="section profile-section" id="profile" aria-label="Professional profile">
-        <div class="profile-card">
-          <img src="assets/aniket-github.png" alt="Aniket Sidhu's GitHub avatar" width="70" height="70" loading="lazy"><div><a class="profile-name" href="https://github.com/aniketsidhu123" target="_blank" rel="noopener noreferrer">Aniket Sidhu</a><small>@aniketsidhu123 · New Delhi, India</small></div>
-          <dl class="profile-facts">
-            <div>
-              <dt>Education</dt>
-              <dd><strong>B.Tech in Information Technology</strong> at Maharaja Surajmal Institute of Technology (GGSIPU)</dd>
-              <dd>2024–2028 (expected) · 8.73/10 CGPA through semester 4</dd>
-            </div>
-            <div>
-              <dt>Experience</dt>
-              <dd><strong>Machine Learning Intern</strong> at CodeAlpha · Aug–Sep 2026 · Remote</dd>
-              <dd>Built MedPredict AI and an explainable credit-risk scoring pipeline with FastAPI and SHAP.</dd>
-            </div>
-            <div>
-              <dt>Hackathon highlights</dt>
-              <dd>Horizon by Hoollow · First runner-up</dd>
-              <dd>HackForge 2K26 · Top 40 finalist</dd>
-              <dd>Fintechstico V7.0 · Top 10 finalist</dd>
-            </div>
-          </dl>
-          <button class="profile-resume" type="button" data-panel="resume">View résumé <span aria-hidden="true">↗</span></button>
-          <div class="profile-metrics"><span><b id="repo-count">57</b>repositories</span><span><b id="star-count">—</b>stars</span><span><b id="follower-count">2</b>followers</span></div>
+  <dialog id="menu" aria-label="Main menu">
+    <div class="menu-top"><span>Aniket Sidhu</span><button data-close>Close <span>×</span></button></div>
+    <nav aria-label="All sections">
+      <a href="#home">Home</a><a href="#work">Work</a><a href="#about">About</a>
+      <a href="#expertise">Expertise</a><button data-panel="resume">Résumé</button>
+      <button data-panel="assistant">Ask AI</button><a href="#contact">Contact</a>
+    </nav>
+    <div class="menu-bottom"><a href="https://github.com/aniketsidhu123">GitHub ↗</a><a href="https://www.linkedin.com/in/aniket-sidhu-9bb180373">LinkedIn ↗</a></div>
+  </dialog>
+  <main>
+    <div class="opening-track">
+      <section class="hero" id="home" aria-label="Aniket Sidhu, software engineering and AI">
+        <div class="composition">
+          <h1 class="name" aria-label="Aniket Sidhu"><svg viewBox="0 0 1000 220" aria-hidden="true"><text x="0" y="211" textLength="994" lengthAdjust="spacingAndGlyphs">ANIKET</text></svg></h1>
+          <div class="portrait">
+            <img id="headshot" width="1420" height="2524" src="assets/portrait.webp" alt="Aniket Sidhu" fetchpriority="high">
+            <canvas aria-hidden="true"></canvas>
+            <div class="name outline" aria-hidden="true"><svg viewBox="0 0 1000 220"><text x="0" y="211" textLength="994" lengthAdjust="spacingAndGlyphs">ANIKET</text></svg></div>
+          </div>
+          <a href="#work" class="cue">Scroll to<br>explore the<br>frames<span aria-hidden="true">↓</span></a>
+          <span class="vertical" aria-hidden="true">01 — 06</span>
         </div>
       </section>
-      <section class="section work-section" id="projects" aria-labelledby="work-title">
-        <div class="work-heading"><div><p class="eyebrow">02 / Selected work</p><h2 id="work-title">Built in the<br>open.</h2></div><a href="https://github.com/aniketsidhu123?tab=repositories" target="_blank" rel="noopener noreferrer">View all on GitHub ↗</a></div>
-        <div class="repo-grid" id="repo-grid"></div>
-        <noscript><p class="lede">Explore all my public projects on <a href="https://github.com/aniketsidhu123?tab=repositories">GitHub ↗</a>.</p></noscript>
+      <section id="work" aria-label="Selected work">
+        <div class="work-stage">
+          <div class="capsule"><h2 aria-label="Work"><span>W</span><span>O</span><span>R</span><span>K</span></h2></div>
+          <svg width="0" height="0" aria-hidden="true" class="defs"><defs>
+            <clipPath id="curve" clipPathUnits="objectBoundingBox"><path d="M0,0 H1 Q.91,.5 1,1 H0 Q.09,.5 0,0"/></clipPath>
+          </defs></svg>
+          <div class="reel" aria-label="Project gallery">
+            <div class="reel-meta"><span>Selected work</span><span id="count">01 / 08</span></div>
+            <div id="frames"></div>
+            <div class="reel-controls"><button aria-label="Previous project" data-step="-1">↑</button><button aria-label="Next project" data-step="1">↓</button></div>
+            <a href="#about" class="exit">About ↓</a>
+          </div>
+        </div>
       </section>
-      <section class="section final-section" id="contact" aria-labelledby="final-title"><p class="eyebrow">03 / Keep exploring</p><h2 id="final-title">Follow the<br>signal.</h2><p>See the latest commits, experiments, and conversations on the complete GitHub profile.</p><a class="pill-button final-action" href="https://github.com/aniketsidhu123" target="_blank" rel="noopener noreferrer">Open @aniketsidhu123 on GitHub ↗</a></section>
-      <footer class="site-footer"><div><span>© <span id="year">2026</span> Aniket Sidhu · GitHub work &amp; LinkedIn experience</span><div class="footer-tools"><button type="button" data-panel="resume">Resume</button><button type="button" data-panel="assistant">Ask my assistant</button><button type="button" data-panel="contact">Contact</button><a href="https://www.linkedin.com/in/aniket-sidhu-9bb180373" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a></div></div><a class="design-credit" href="https://github.com/Naresh-Khatri/3d-portfolio" target="_blank" rel="noopener noreferrer">Design reference: Naresh Khatri / GitSkins ↗</a></footer>
     </div>
+    <section id="about" class="wrap">
+        <div class="section-mark"><h2>The person behind the code</h2><span>03 — 06</span></div>
+        <div class="statement">
+          <div>I build software <img src="assets/portrait.webp" loading="lazy" alt=""></div>
+          <div><b>that learns,</b> from</div>
+          <div><img src="assets/workbench.jpg" loading="lazy" alt=""> <b>gesture controls</b></div>
+          <div>for <b>3D design</b> to</div>
+          <div>tools for <b>exploring</b> <img src="assets/exoscope.webp" loading="lazy" alt=""></div>
+          <div>distant <span>worlds.</span></div>
+      </div>
+      <div class="bio">
+        <p>I’m Aniket Sidhu, an Information Technology student at MSIT in New Delhi. I’m looking for software engineering and AI/ML internships where I can take a model from an experiment to a tool people use.</p>
+        <div><h3>Education</h3><p>B.Tech, IT · MSIT<br>GGSIPU · 2024–28<br>8.73 / 10 CGPA</p></div>
+        <div><h3>Experience</h3><p>ML intern, CodeAlpha<br>Aug – Sep 2026</p><button data-panel="resume">Résumé ↗</button></div>
+        <div><h3>Recognition</h3><p>Horizon · 1st runner-up<br>Fintechstico · Top 10<br>HackForge · Top 40</p></div>
+      </div>
+      <article class="ambassador">
+          <div><span>Experience highlight</span><h3>Campus<br> Ambassador</h3></div>
+        <div><h4>CampusCrew · MSIT</h4><span>Dec 2026 — Present</span>
+        <p>I was selected to represent Maharaja Surajmal Institute of Technology. CampusCrew reports that it reviewed over 89,000 applications across India.</p></div>
+      </article>
+    </section>
+    <section id="expertise">
+      <div class="expert-stage">
+        <h2>Expertise</h2>
+        <div class="cards">
+          <article><h3>Machine<br>Learning</h3><small>01 / 04</small><p>Scoring exoplanet habitability and explaining which physical features shape each prediction.</p><button data-project="exo">Read more ↗</button><img src="assets/exoscope.webp" alt="ExoScope" loading="lazy"></article>
+          <article><h3>Computer<br>Vision</h3><small>02 / 04</small><p>Turning hand movements into commands for creating and editing 3D solids in a browser.</p><button data-project="palm">Read more ↗</button><img src="assets/workbench.jpg" alt="Palmivo" loading="lazy"></article>
+          <article><h3>Generative<br>AI</h3><small>03 / 04</small><p>Helping students spot gaps in their reasoning by asking them to teach an AI companion.</p><button data-project="teach">Read more ↗</button><div class="mini-teach" aria-hidden="true">✳</div></article>
+          <article><h3>Full-Stack<br>Engineering</h3><small>04 / 04</small><p>Connecting a React interface to FastAPI so people can see a health prediction and its explanation.</p><button data-project="code">Read more ↗</button><img src="assets/roc.png" alt="CodeAlpha" loading="lazy"></article>
+        </div>
+      </div>
+    </section>
+    <section id="contact" aria-label="Contact">
+      <div class="contact-stage">
+        <div class="chess"><img src="assets/chess.webp" alt="" loading="lazy"></div>
+        <div class="cook" aria-hidden="true"><span>Let’s</span><span>Cook</span></div>
+        <div class="contact-inner">
+          <div>
+            <div class="label">Have something in mind?</div>
+            <h2>Get in touch</h2>
+            <form id="detail-contact-form" method="post">
+              <label>Your name<input name="name" autocomplete="name" maxlength="120" required></label>
+              <label>Email address<input name="email" type="email" autocomplete="email" maxlength="254" required></label>
+              <label>Message<textarea name="message" maxlength="5000" rows="3" required></textarea></label>
+              <button type="submit">Send message ↗</button>
+              <p id="detail-form-status" role="status"></p>
+            </form>
+          </div>
+          <div class="contact-links">
+            <a href="mailto:aniketsidhu425@gmail.com">aniketsidhu425@gmail.com ↗</a>
+            <a href="https://www.linkedin.com/in/aniket-sidhu-9bb180373">LinkedIn ↗</a>
+            <a href="https://github.com/aniketsidhu123">GitHub ↗</a>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
-  <audio id="key-press" src="assets/key-press.mp3" preload="none"></audio><audio id="key-release" src="assets/key-release.mp3" preload="none"></audio>
+  <footer class="wrap">
+    <div class="foot-lead"><p>Software engineering &amp; AI/ML<br>Based in New Delhi, India.</p><a class="pill" href="#contact">Contact ↗</a></div>
+    <div class="columns">
+      <nav aria-label="Sections"><h3>Explore</h3><a href="#work">Work</a><a href="#about">About</a><a href="#expertise">Expertise</a></nav>
+      <nav aria-label="Resources"><h3>More</h3><button data-panel="resume">Résumé</button><a href="assets/Aniket-Sidhu-Resume.pdf" download>Download PDF ↓</a><button data-panel="assistant">Ask AI ↗</button></nav>
+      <nav aria-label="Social links"><h3>Connect</h3><a href="https://github.com/aniketsidhu123">GitHub ↗</a><a href="https://www.linkedin.com/in/aniket-sidhu-9bb180373">LinkedIn ↗</a><a href="mailto:aniketsidhu425@gmail.com">Email ↗</a></nav>
+      <a href="#home">Back to top ↑</a>
+    </div>
+    <div class="signature">Aniket Sidhu</div>
+  </footer>
+  <dialog id="details" aria-labelledby="panel-title">
+    <header><h2 id="panel-title"></h2><button data-close aria-label="Close details" autofocus>×</button></header>
+    <section id="resume" hidden></section>
+    <section id="project" hidden></section>
+    <section id="assistant" hidden>
+      <div class="status">Gemini · <span id="detail-chat-status" role="status"></span></div>
+      <div id="detail-chat-messages" role="log" aria-label="Conversation"><p>What would you like to know about my work?</p></div>
+      <div id="detail-chat-suggestions"><button data-question="CodeAlpha">What did you build at CodeAlpha?</button><button data-question="CampusCrew">What’s your role at CampusCrew?</button><button data-question="palm">How does Palmivo work?</button></div>
+      <form id="detail-chat-form" method="post"><input id="detail-chat-input" maxlength="2000" placeholder="Ask about my experience…" aria-label="Your question" required><button id="detail-chat-send" aria-label="Send question">↑</button></form>
+      <div class="chat-links"><button data-panel="resume">View résumé</button><a href="mailto:aniketsidhu425@gmail.com">Email me ↗</a><a href="#contact">Contact ↓</a></div>
+    </section>
+  </dialog>
+  <noscript>Enable JavaScript for the animated gallery and assistant. <a href="assets/Aniket-Sidhu-Resume.pdf">Read my résumé</a>.</noscript>
 </body>
 </html>

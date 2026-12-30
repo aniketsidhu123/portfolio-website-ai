@@ -1,0 +1,186 @@
+/* In the touch layout, let the picture size the row before the form.
+   The two words sit outside the frame until its edges reach them. */
+@media (max-width: 760px), (pointer: coarse) and (max-width: 1100px), (max-height: 540px) {
+  .contact-stage {
+    --photo-height: min(56.25vw, 68svh);
+    display: block;
+    min-height: 0;
+    background: linear-gradient(var(--paper) var(--photo-height), #171717 var(--photo-height));
+    view-timeline-name: --chess-entry;
+  }
+  .contact-stage .chess {
+    display: block;
+    position: relative;
+    inset: auto;
+    width: 100%;
+    height: var(--photo-height);
+    clip-path: none;
+  }
+  .contact-stage .chess img {
+    position: static;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 57%;
+    filter: none;
+    transform: scale(0.57);
+  }
+  .contact-stage .chess::after {
+    display: none;
+  }
+  .contact-stage .cook {
+    display: flex;
+    inset: 0 2.5% auto;
+    width: auto;
+    height: var(--photo-height);
+    align-items: center;
+    font-size: 5.9vw;
+    /* The desktop scroll handler leaves its last opacity on rotation. */
+    opacity: 1 !important;
+  }
+  .contact-stage .contact-inner {
+    width: 88%;
+    margin-inline: auto;
+    padding-block: clamp(32px, 8vw, 76px);
+  }
+  .contact-inner input,
+  .contact-inner textarea,
+  .contact-inner button {
+    min-height: 44px;
+  }
+  .contact-links a,
+  .cards button,
+  .nav nav button {
+    display: flex;
+    align-items: center;
+    min-height: 42px;
+  }
+  .contact-links {
+    gap: 0;
+  }
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .contact-stage .chess img,
+      .contact-stage .cook span {
+        animation: mobile-chess-zoom linear both;
+        animation-timeline: --chess-entry;
+        animation-range: entry 0px entry calc(var(--photo-height) * 1.25);
+      }
+      .contact-stage .cook span {
+        animation-name: mobile-chess-title;
+      }
+      .cards article {
+        animation: mobile-card-rise linear both;
+        animation-timeline: view();
+        animation-range: entry 0% entry 35%;
+      }
+    }
+  }
+}
+@keyframes mobile-chess-zoom {
+  0% {
+    transform: scale(0.26);
+  }
+  38%,
+  74% {
+    transform: scale(0.57);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+@keyframes mobile-chess-title {
+  0%,
+  23%,
+  74%,
+  100% {
+    opacity: 0;
+  }
+  38%,
+  65% {
+    opacity: 1;
+  }
+}
+@keyframes mobile-card-rise {
+  from {
+    opacity: 0.25;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (max-width: 700px) {
+  /* Match the positions of the two wordmark layers as the screen narrows. */
+  .name {
+    width: 94vw;
+    left: -48.5vw;
+  }
+  .name.outline {
+    left: calc(50% - 48.5vw);
+  }
+  .nav {
+    padding-block: 14px;
+  }
+  .nav .identity > span + span {
+    display: inline;
+  }
+  .nav nav {
+    gap: 16px;
+  }
+  .cards h3 {
+    font-size: clamp(30px, 9vw, 37px);
+  }
+}
+@media (max-width: 350px) {
+  .nav .identity > span + span {
+    display: none;
+  }
+}
+@media (orientation: landscape) and (max-height: 540px) {
+  .hero {
+    min-height: 0;
+    height: max(100svh, 71vw);
+    overflow: clip;
+  }
+  .composition {
+    --size: 34vw;
+    top: 49%;
+  }
+  .cue {
+    top: -1.6em;
+    left: calc(var(--size) * -0.5 - 5.7em);
+    font-size: 11px;
+  }
+  .cue span {
+    position: static;
+    margin-top: 4px;
+  }
+  .name svg {
+    height: auto;
+  }
+  .name text {
+    transform: none;
+  }
+  .nav {
+    padding-block: 8px;
+  }
+  .contact-stage .contact-inner {
+    padding-block: 16px 28px;
+  }
+  .contact-inner h2 {
+    font-size: 11svh;
+  }
+  #menu {
+    padding-block: 14px;
+  }
+  #menu nav {
+    grid-template-columns: 1fr 1fr;
+    gap: 5px;
+  }
+  #menu nav > * {
+    font-size: min(8vw, 11svh);
+  }
+}

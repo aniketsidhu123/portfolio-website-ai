@@ -19,7 +19,7 @@ Existing Windows launchers continue to serve the source files locally. Generated
 2. At https://vercel.com/new, import that repository. Use its root directory, `./`.
 3. Confirm the Flask preset and the build command from `vercel.json`. Remove any previous static-site, Node preview, or output-directory overrides from the project dashboard; the Flask preset supplies the output configuration.
 4. Add the environment variables below for Production and Preview before deploying.
-5. Deploy. A successful build should report `Prepared 14 approved frontend files in public/ for Vercel.`
+5. Deploy. Check that the build log confirms the approved frontend files were copied to `public/`.
 
 | Variable | Required | Value |
 | --- | --- | --- |
@@ -31,9 +31,9 @@ Use Vercel's environment-variable settings for credentials. `.streamlit/secrets.
 
 ## Verify the deployed website
 
-1. Open `/` and check the hero animation, fonts, keyboard, project cards, and LinkedIn links. Open `/assets/signal-scene.mp4` if the video does not load.
+1. Open `/` and check the portrait, project gallery, keyboard controls, contact scene and LinkedIn links. Verify that `/assets/palmivo.webm`, `/profile.json` and `/assets/Aniket-Sidhu-Resume.pdf` load.
 2. Open `/api/health`. With the SDK and key configured, `gemini_ready` should be true. This endpoint does not call Google and does not by itself validate the key or quota.
-3. Open the footer's “Ask my assistant” panel and ask about the CodeAlpha internship. A real reply verifies the deployed route and Google connection.
+3. Choose “Ask AI” in the menu or footer. Ask about the CodeAlpha internship and the CampusCrew selection to verify the assistant and its current profile.
 4. Try the contact form if Formspree is configured.
 5. Confirm `/.streamlit/secrets.toml`, `/.env`, and `/server.py` return 404.
 

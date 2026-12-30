@@ -1,118 +1,227 @@
-/* Resume details and the existing Flask/Gemini + Formspree integrations. */
 (() => {
   'use strict';
-
-  const email = 'aniketsidhu425@gmail.com';
-  const dialog = document.createElement('dialog');
-  dialog.className = 'detail-dialog';
-  dialog.id = 'details-dialog';
-  dialog.setAttribute('aria-labelledby', 'detail-title');
-  dialog.innerHTML = `
-    <div class="detail-header">
-      <div><p class="detail-kicker">ANIKET SIDHU / MORE TO EXPLORE</p><h2 id="detail-title">The details.</h2></div>
-      <button class="detail-close" type="button" aria-label="Close portfolio details" autofocus>×</button>
-    </div>
-    <div class="detail-tabs" role="tablist" aria-label="Portfolio details">
-      <button type="button" role="tab" id="detail-tab-resume" aria-controls="detail-panel-resume" aria-selected="true" data-detail-tab="resume">Resume</button>
-      <button type="button" role="tab" id="detail-tab-assistant" aria-controls="detail-panel-assistant" aria-selected="false" tabindex="-1" data-detail-tab="assistant">Ask my AI</button>
-      <button type="button" role="tab" id="detail-tab-contact" aria-controls="detail-panel-contact" aria-selected="false" tabindex="-1" data-detail-tab="contact">Contact</button>
-    </div>
-    <div class="detail-content">
-      <section class="detail-panel" role="tabpanel" id="detail-panel-resume" aria-labelledby="detail-tab-resume" tabindex="0">
-        <p class="detail-lede">Information Technology undergraduate at MSIT, GGSIPU. My applied AI projects span computer vision, generative AI, full-stack engineering, and data science.</p>
-        <section class="detail-section"><h3>Education</h3><ul class="detail-list"><li><strong>B.Tech · Information Technology</strong><span>Maharaja Surajmal Institute of Technology, GGSIPU, New Delhi · 2024–2028 (expected)</span><span>CGPA 8.73 / 10 through Semester 4</span><span>SGPA · Semesters 1–4: 9.08 · 7.96 · 9.19 · 8.65</span></li></ul></section>
-        <section class="detail-section"><h3>Experience</h3><ul class="detail-list">
-          <li>
-            <strong>Machine Learning Intern · CodeAlpha</strong>
-            <span>Remote · 10 August–10 September 2026</span>
-            <p><a href="https://github.com/aniketsidhu123/CodeAlpha_Disease_Prediction_Model" target="_blank" rel="noopener noreferrer">MedPredict AI ↗</a> uses React, FastAPI, and SHAP to serve and explain Random Forest, Logistic Regression, and Keras models for heart disease, diabetes, and breast cancer. The project includes Docker and GitHub Actions CI/CD.</p>
-            <p>The <a href="https://github.com/aniketsidhu123/CodeAlpha_Credit_Scoring_Model" target="_blank" rel="noopener noreferrer">credit-risk pipeline ↗</a> compares three models on the German Credit dataset with GridSearchCV. FastAPI serves predictions and SHAP explanations, and Streamlit shows ROC-AUC, the confusion matrix, and feature importance.</p>
-          </li>
-        </ul></section>
-        <section class="detail-section"><h3>Selected projects</h3><ul class="detail-list detail-projects"></ul></section>
-        <section class="detail-section"><h3>Skills</h3><ul class="detail-list">
-          <li><strong>AI & machine learning</strong><p>PyTorch · TensorFlow / Keras · scikit-learn · XGBoost · SHAP · OpenCV · YOLOv8 · Gemini and Claude APIs · RAG</p></li>
-          <li><strong>Web & backend</strong><p>React · Vite · Node.js / Express · FastAPI · Flask · Streamlit · Tailwind CSS · Three.js · REST APIs</p></li>
-          <li><strong>Data & languages</strong><p>Python · JavaScript / TypeScript · HTML / CSS · Pandas · NumPy · BeautifulSoup4 · Jupyter</p></li>
-          <li><strong>Tools & delivery</strong><p>Docker · Git / GitHub · GitHub Actions / CI/CD · Playwright</p></li>
-        </ul></section>
-        <section class="detail-section"><h3>Hackathons & recognition</h3><ul class="detail-list">
-          <li><strong>HackForge 2K26</strong><span>Top 40 finalist among 100 teams · CodeHive national hackathon · November 2026</span></li>
-          <li><strong>Horizon by Hoollow</strong><span>First runner-up · Team Recursive Bytes · National AI in Education hackathon · October 2026</span></li>
-          <li><strong>Fintechstico V7.0</strong><span>Finalist · Top 10 teams · October 2026</span></li>
-          <li><strong>CODEARAMBH 2.0</strong><span>24-hour national hackathon participant · Hi-Tech Institute of Engineering & Technology · October 2026</span></li>
-          <li><strong>Bharatiya Antariksh Hackathon</strong><span>ISRO and Hack2skill · Certificate of participation for Team TESSERACTZ's idea submission · 2026</span></li>
-          <li><strong>CampusCrew QuizOff</strong><span>National AI quiz participant · July 2026</span></li>
-          <li><strong>Samsung Galaxy AI Treasure Hunt and Matiks Linked</strong><span>Participant via Unstop · 2026</span></li>
-          <li><strong>Pitch Tank 1.0</strong><span>ISTE MSIT · Certificate of Achievement</span></li>
-          <li><strong>Smart India Hackathon 2025</strong><span>Nominated · Team CODEFORGE · September 2025</span></li>
-          <li><strong>IEEE MSIT Decode Dilemma</strong><span>Finalist · August 2024</span></li>
-          <li><strong>Hack Vortex</strong><span>Top 50 participating teams · September 2024</span></li>
-          <li><strong>BVP HEX</strong><span>Hackathon participant · October 2024</span></li>
-          <li><strong>DTU STEP</strong><span>Certificate of Merit · Sustainability poster · October 2023</span></li>
-        </ul></section>
-        <section class="detail-section"><h3>Certifications</h3><ul class="detail-list detail-certificates">
-          <li><strong>GenAI Powered Data Analytics Job Simulation</strong><span>Forage · Tata · June 2026</span></li>
-          <li><strong>Advanced Software Engineering Job Simulation</strong><span>Forage · Walmart Global Tech · June 2026</span></li>
-          <li><strong>Introduction to Generative AI</strong><span>Google Cloud Skills Boost · January 2026</span></li>
-          <li><strong>Introduction to Generative AI</strong><span>SkillUp by Simplilearn</span></li>
-          <li><strong>What Is Generative AI?</strong><span>LinkedIn Learning · August 2026</span></li>
-          <li><strong>Claude Code 101</strong><span>Anthropic · July 2026</span></li>
-          <li><strong>AI for Beginners</strong><span>HP LIFE · HP Foundation · February 2026</span></li>
-          <li><strong>Critical Thinking in the AI Era</strong><span>HP LIFE · HP Foundation</span></li>
-          <li><strong>Data Science & Analytics</strong><span>HP LIFE · HP Foundation · June 2026</span></li>
-          <li><strong>Introduction to Cybersecurity Awareness</strong><span>HP LIFE · HP Foundation</span></li>
-          <li><strong>Technology Job Simulation</strong><span>Forage · Deloitte Australia · July 2025</span></li>
-        </ul></section>
-        <section class="detail-section"><h3>Additional projects</h3><p class="detail-muted">AI Portfolio · AmbitionBox Company Scraper · Eye-Controlled Mouse · Hand-Controlled Mouse · VoiceGuard</p></section>
-        <p class="detail-muted"><a href="https://www.linkedin.com/in/aniket-sidhu-9bb180373" target="_blank" rel="noopener noreferrer">Explore my professional experience and credentials on LinkedIn ↗</a></p>
-      </section>
-      <section class="detail-panel" role="tabpanel" id="detail-panel-assistant" aria-labelledby="detail-tab-assistant" tabindex="0" hidden>
-        <p class="detail-lede">Ask about my projects, technical skills, internship, or education.</p>
-        <div class="detail-chat">
-          <div class="detail-chat-header"><strong>Portfolio assistant</strong><span id="detail-chat-status" role="status">Checking availability…</span></div>
-          <div class="detail-chat-messages" id="detail-chat-messages" role="log" aria-live="polite" aria-label="Conversation"><div class="detail-message assistant">Hi, I'm Aniket's AI assistant. What would you like to know about his work?</div></div>
-          <div class="detail-chat-suggestions" id="detail-chat-suggestions"><button type="button" data-question="How does Palmivo turn gestures into 3D models?">Palmivo ↗</button><button type="button" data-question="What did you build during your CodeAlpha internship?">Internship ↗</button><button type="button" data-question="What are your strongest technical skills?">Technical skills ↗</button></div>
-          <form class="detail-chat-form" id="detail-chat-form"><label class="sr-only" for="detail-chat-input">Your question</label><input id="detail-chat-input" maxlength="2000" placeholder="Ask about my work…" autocomplete="off" required><button id="detail-chat-send" type="submit" aria-label="Send question">↗</button></form>
-        </div><p class="detail-muted">Powered by Google Gemini. If the assistant is unavailable, <a href="mailto:${email}">email me directly ↗</a>.</p>
-      </section>
-      <section class="detail-panel" role="tabpanel" id="detail-panel-contact" aria-labelledby="detail-tab-contact" tabindex="0" hidden>
-        <p class="detail-lede">New ideas. Ambitious projects. A conversation is a good start.</p>
-        <div class="detail-contact-links"><a href="mailto:${email}">${email} ↗</a><a href="https://www.linkedin.com/in/aniket-sidhu-9bb180373" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a></div><p class="detail-muted">New Delhi, India</p>
-        <form class="detail-form" id="detail-contact-form">
-          <label for="detail-contact-name">Your name</label><input id="detail-contact-name" name="name" autocomplete="name" required maxlength="120" placeholder="Your name">
-          <label for="detail-contact-email">Email address</label><input id="detail-contact-email" name="email" type="email" autocomplete="email" required maxlength="254" placeholder="you@example.com">
-          <label for="detail-contact-message">What are you thinking?</label><textarea id="detail-contact-message" name="message" required maxlength="5000" rows="5" placeholder="Tell me a little about your idea…"></textarea>
-          <button type="submit">Send message ↗</button><p id="detail-form-status" role="status" aria-live="polite"></p>
-        </form>
-      </section>
-    </div>`;
-  const projectList = dialog.querySelector('.detail-projects');
-  for (const project of window.PORTFOLIO_PROJECTS || []) {
-    const item = document.createElement('li');
-    const link = document.createElement('a');
-    link.href = new URL(project.repo, 'https://github.com/aniketsidhu123/').href;
-    link.target = '_blank';
-    link.rel = 'noopener noreferrer';
-    const title = document.createElement('strong');
-    title.textContent = project.title + ' ↗';
-    const stack = document.createElement('span');
-    stack.textContent = project.tags.join(' · ');
-    const detail = document.createElement('p');
-    detail.textContent = project.detail;
-    link.append(title);
-    item.append(link, stack, detail);
-    projectList.append(item);
-  }
-  document.body.append(dialog);
-
   const get = (id) => document.getElementById(id);
-  const tabs = [...dialog.querySelectorAll('[data-detail-tab]')];
-  let opener = null;
-  let healthRequest = null;
-  let chatReady = false;
-  let chatBusy = false;
+  const dialog = get('details'),
+    menu = get('menu'),
+    toggle = get('menu-open');
+  const email = 'aniketsidhu425@gmail.com';
+  let opener = null,
+    healthRequest = null,
+    chatReady = false,
+    chatBusy = false;
   const chatHistory = [];
+  const profile = fetchJSON('profile.json');
+  window.profileReady = profile;
+  const link = (url, text) => '<a href="' + url + '" rel="noopener" target="_blank">' + text + ' ↗</a>';
+  function buildResume(data) {
+    const blocks = [
+      ['Experience', data.experience],
+      ['Education', data.education],
+      ['Skills', data.skills],
+      [
+        'Projects',
+        data.projects
+          .slice(0, 7)
+          .map((p) => [link(p.url, p.title), p.tags.join(' · '), p.description, p.detail]),
+      ],
+      ['More projects', data.additional.map(([title, info, url]) => [url ? link(url, title) : title, info])],
+      ['Achievements', data.achievements],
+      ['Participation', data.participation],
+      ['Certifications', data.certifications],
+    ];
+    const cv = get('resume');
+    cv.innerHTML =
+      '<div class="cv-head"><strong>Aniket Sidhu</strong><a href="assets/Aniket-Sidhu-Resume.pdf" download>Download PDF ↓</a></div>' +
+      '<p>' +
+      data.summary +
+      '</p><div class="chat-links">' +
+      data.city +
+      ' ' +
+      link('mailto:' + email, 'Email') +
+      link(data.github, 'GitHub') +
+      link(data.linkedin, 'LinkedIn') +
+      '</div>' +
+      '<div class="cv-jump">' +
+      blocks.map(([name], i) => '<button data-cv="' + i + '">' + name + '</button>').join('') +
+      '</div>' +
+      blocks
+        .map(
+          ([name, items], i) =>
+            '<h3 tabindex="-1" id="cv-' +
+            i +
+            '">' +
+            name +
+            '</h3>' +
+            items
+              .map(
+                ([title, subtitle, ...body]) =>
+                  '<article><h4>' +
+                  title +
+                  '</h4><p class="meta">' +
+                  subtitle +
+                  '</p>' +
+                  body.map((line) => '<p>' + line + '</p>').join('') +
+                  '</article>'
+              )
+              .join('')
+        )
+        .join('');
+    const intern = cv.querySelectorAll('article')[1],
+      code = data.projects.find((p) => p.id === 'code');
+    intern.insertAdjacentHTML(
+      'beforeend',
+      '<div class="project-links">' +
+        link(code.url, 'MedPredict AI') +
+        link(code.credit, 'Credit scoring') +
+        '</div>'
+    );
+    cv.insertAdjacentHTML(
+      'beforeend',
+      '<h3>GitHub</h3><article><p id="github-stats"></p><p>' +
+        link(data.github + '?tab=repositories', 'Explore all repositories') +
+        '</p></article>'
+    );
+    if (window.GITHUB_SNAPSHOT) renderProfileMetrics(window.GITHUB_SNAPSHOT);
+  }
+  function renderProfileMetrics({ publicRepos, followers, totalStars }) {
+    const line = get('github-stats');
+    if (line)
+      line.textContent =
+        publicRepos + ' public repositories · ' + totalStars + ' stars · ' + followers + ' followers';
+  }
+  const cacheKey = 'aniket-github-signal-v1';
+  async function refreshGitHub() {
+    try {
+      const cached = JSON.parse(localStorage.getItem(cacheKey) || 'null');
+      if (
+        cached &&
+        Date.now() - cached.time < 1800000 &&
+        [cached.publicRepos, cached.followers, cached.totalStars].every(Number.isFinite)
+      ) {
+        renderProfileMetrics(cached);
+        return;
+      }
+    } catch {
+      /* A private browser may block storage. */
+    }
+    const abort = new AbortController();
+    const timeout = setTimeout(() => abort.abort(), 8000);
+    try {
+      const responses = await Promise.all([
+        fetch('https://api.github.com/users/aniketsidhu123', { signal: abort.signal }),
+        fetch('https://api.github.com/users/aniketsidhu123/repos?per_page=100&sort=updated', {
+          signal: abort.signal,
+        }),
+      ]);
+      if (responses.some((response) => !response.ok)) return;
+      const [user, repos] = await Promise.all(responses.map((response) => response.json()));
+      if (!Array.isArray(repos)) return;
+      const profile = {
+        time: Date.now(),
+        publicRepos: user.public_repos,
+        followers: user.followers,
+        totalStars: repos.reduce((sum, repo) => sum + repo.stargazers_count, 0),
+      };
+      renderProfileMetrics(profile);
+      try {
+        localStorage.setItem(cacheKey, JSON.stringify(profile));
+      } catch {
+        /* Snapshot remains available. */
+      }
+    } catch {
+      /* Offline and rate-limited sessions keep the verified snapshot. */
+    } finally {
+      clearTimeout(timeout);
+    }
+  }
+  profile.then(buildResume).catch(() => {
+    get('resume').innerHTML = '<a href="assets/Aniket-Sidhu-Resume.pdf">Open résumé PDF ↗</a>';
+  });
+  function openProject(project) {
+    const panel = get('project');
+    const { title, id, category, description, detail, tags, url, credit } = project;
+    get('panel-title').textContent = title;
+    panel.innerHTML =
+      '<p class="meta">' +
+      window.work.demos[id] +
+      ' · ' +
+      category +
+      '</p><h3>' +
+      description +
+      '</h3><p>' +
+      detail +
+      '</p><p class="meta">' +
+      tags.join(' / ') +
+      '</p>' +
+      '<div class="project-links">' +
+      link(url, credit ? 'MedPredict AI' : 'View on GitHub') +
+      (credit ? link(credit, 'Credit scoring') : '') +
+      '</div>';
+    const art = window.work.preview(id, true);
+    panel.prepend(art);
+    art.play?.();
+  }
+  toggle.onclick = () => {
+    toggle.setAttribute('aria-expanded', 'true');
+    menu.showModal();
+  };
+  menu.querySelectorAll('nav>*').forEach((e, i) => (e.style.animationDelay = 80 + i * 42 + 'ms'));
+  menu.addEventListener('close', () => toggle.setAttribute('aria-expanded', 'false'));
+  dialog.addEventListener('close', () => {
+    get('project').querySelector('.art')?.stop?.();
+    opener?.focus({ preventScroll: true });
+  });
+  for (const d of [dialog, menu]) {
+    d.addEventListener('click', (e) => {
+      if (e.target.closest('[data-close]')) d.close();
+      if (e.target !== d) return;
+      const r = d.getBoundingClientRect();
+      if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) d.close();
+    });
+  }
+  document.addEventListener('click', async (event) => {
+    const control = event.target.closest('[data-panel],[data-project],[data-cv],a[href^="#"]');
+    if (!control) return;
+    if (control.matches('a')) {
+      if (menu.open) menu.close();
+      if (dialog.open) {
+        opener = null;
+        dialog.close();
+      }
+      return;
+    }
+    const { panel, project, cv } = control.dataset;
+    if (cv !== undefined) {
+      const heading = get('cv-' + cv);
+      heading.focus({ preventScroll: true });
+      heading.scrollIntoView({ block: 'start' });
+      return;
+    }
+    if (!dialog.open) opener = menu.open ? toggle : control;
+    if (menu.open) menu.close();
+    const view = panel || 'project';
+    for (const section of dialog.querySelectorAll('section')) section.hidden = section.id !== view;
+    get('panel-title').textContent =
+      view === 'resume' ? 'Résumé' : view === 'assistant' ? 'Ask AI' : 'Project';
+    if (project) {
+      try {
+        const data = await profile;
+        openProject(data.projects.find((p) => p.id === project));
+      } catch {
+        get('project').innerHTML =
+          '<p>Project details are temporarily unavailable. ' +
+          link('https://github.com/aniketsidhu123', 'See my work on GitHub') +
+          '</p>';
+      }
+    }
+    if (!dialog.open) dialog.showModal();
+    dialog.scrollTop = 0;
+    if (view === 'assistant') {
+      void checkHealth();
+      get('detail-chat-input').focus({ preventScroll: true });
+    }
+    if (view === 'resume') void refreshGitHub();
+  });
 
   async function fetchJSON(url, options = {}, timeoutMs = 20000) {
     const controller = new AbortController();
@@ -128,75 +237,39 @@
         throw error;
       }
       return body;
-    } finally { clearTimeout(timeout); }
+    } finally {
+      clearTimeout(timeout);
+    }
   }
 
   function checkHealth() {
     if (healthRequest) return healthRequest;
     const status = get('detail-chat-status');
     status.textContent = 'Checking availability…';
-    healthRequest = fetchJSON('/api/health').then((health) => {
-      chatReady = health.gemini_ready === true;
-      const labels = { configured: 'Ready', available: 'Available', quota_exceeded: 'Usage limit reached', temporarily_unavailable: 'Connection issue' };
-      status.textContent = labels[health.gemini_status] || (chatReady ? 'Ready' : 'Currently unavailable');
-    }).catch(() => {
-      chatReady = false;
-      status.textContent = 'Currently unavailable';
-    }).finally(() => { healthRequest = null; });
+    healthRequest = fetchJSON('/api/health')
+      .then((health) => {
+        chatReady = health.gemini_ready === true;
+        const labels = {
+          configured: 'Ready',
+          available: 'Available',
+          quota_exceeded: 'Usage limit reached',
+          temporarily_unavailable: 'Connection issue',
+        };
+        status.textContent = labels[health.gemini_status] || (chatReady ? 'Ready' : 'Currently unavailable');
+      })
+      .catch(() => {
+        chatReady = false;
+        status.textContent = 'Currently unavailable';
+      })
+      .finally(() => {
+        healthRequest = null;
+      });
     return healthRequest;
   }
 
-  function selectPanel(name, focusTab = false) {
-    if (!['resume', 'assistant', 'contact'].includes(name)) name = 'resume';
-    tabs.forEach((tab) => {
-      const selected = tab.dataset.detailTab === name;
-      tab.setAttribute('aria-selected', String(selected));
-      tab.tabIndex = selected ? 0 : -1;
-      get(`detail-panel-${tab.dataset.detailTab}`).hidden = !selected;
-      if (selected && focusTab) tab.focus();
-    });
-    get('detail-title').textContent = { resume: 'The details.', assistant: 'Ask away.', contact: 'Let’s talk.' }[name];
-    dialog.querySelector('.detail-content').scrollTop = 0;
-    if (name === 'assistant') void checkHealth();
-  }
-
-  document.addEventListener('click', (event) => {
-    const trigger = event.target.closest('[data-panel]');
-    if (!trigger || !['resume', 'assistant', 'contact'].includes(trigger.dataset.panel)) return;
-    event.preventDefault();
-    opener = trigger;
-    selectPanel(trigger.dataset.panel);
-    if (!dialog.open) dialog.showModal();
-    document.documentElement.classList.add('details-open');
-    dialog.querySelector('.detail-close').focus();
-  });
-  dialog.querySelector('.detail-close').addEventListener('click', () => dialog.close());
-  dialog.addEventListener('close', () => {
-    document.documentElement.classList.remove('details-open');
-    if (opener?.isConnected) opener.focus({ preventScroll: true });
-  });
-  dialog.addEventListener('click', (event) => {
-    if (event.target !== dialog) return;
-    const rect = dialog.getBoundingClientRect();
-    if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) dialog.close();
-  });
-  tabs.forEach((tab, index) => {
-    tab.addEventListener('click', () => selectPanel(tab.dataset.detailTab));
-    tab.addEventListener('keydown', (event) => {
-      let next;
-      if (event.key === 'ArrowRight') next = (index + 1) % tabs.length;
-      if (event.key === 'ArrowLeft') next = (index + tabs.length - 1) % tabs.length;
-      if (event.key === 'Home') next = 0;
-      if (event.key === 'End') next = tabs.length - 1;
-      if (next === undefined) return;
-      event.preventDefault();
-      selectPanel(tabs[next].dataset.detailTab, true);
-    });
-  });
-
   function appendMessage(message, role) {
     const item = document.createElement('div');
-    item.className = `detail-message ${role}`;
+    item.className = role;
     item.textContent = message;
     const messages = get('detail-chat-messages');
     messages.append(item);
@@ -204,39 +277,82 @@
     return item;
   }
 
+  // Suggestions can still show their verified résumé entry during an outage.
+  // Keep those extracts separate from Gemini's conversation history.
+  async function showProfileEntry(question, reply, error) {
+    const suggestion = [...get('detail-chat-suggestions').children].find(
+      (button) => button.textContent === question
+    );
+    const data = suggestion && (await profile.catch(() => null));
+    if (!data) {
+      reply.textContent = error;
+      return;
+    }
+    const key = suggestion.dataset.question;
+    const project = data.projects.find((item) => item.id === key);
+    const role = data.experience.find(([title]) => title.includes(key));
+    const text = role ? role.join('\n') : project?.detail;
+    reply.textContent = text ? 'From my résumé (Gemini unavailable)\n\n' + text : error;
+  }
+
+  async function askGemini(question) {
+    const request = {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ message: question, history: chatHistory.slice(-6) }),
+    };
+    const start = performance.now();
+    try {
+      return await fetchJSON('/api/chat', request, 60000);
+    } catch (error) {
+      // Only retry a fast, temporary upstream refusal, never an auth or quota error.
+      if (error.code !== 'gemini_unavailable' || performance.now() - start > 8000) throw error;
+      get('detail-chat-status').textContent = 'Reconnecting…';
+      await new Promise((resolve) => setTimeout(resolve, 1000));
+      return fetchJSON('/api/chat', request, 48000);
+    }
+  }
+
   async function sendChat(question) {
     question = question.trim();
     if (!question || chatBusy) return;
     chatBusy = true;
     get('detail-chat-send').disabled = true;
-    dialog.querySelectorAll('[data-question]').forEach((button) => { button.disabled = true; });
+    dialog.querySelectorAll('[data-question]').forEach((button) => {
+      button.disabled = true;
+    });
     appendMessage(question, 'user');
     get('detail-chat-input').value = '';
     const reply = appendMessage('Thinking…', 'assistant');
     try {
       if (healthRequest) await healthRequest;
       if (!chatReady) {
-        reply.textContent = `The assistant is currently unavailable. Explore my public projects or email ${email}.`;
+        await showProfileEntry(question, reply, `I can’t connect to Gemini right now. You can still explore my résumé or email ${email}.`);
         return;
       }
-      const history = [...chatHistory, { role: 'user', content: question }].slice(-6);
-      const result = await fetchJSON('/api/chat', {
-        method: 'POST', headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ message: question, history })
-      }, 60000);
-      reply.textContent = typeof result.response === 'string' && result.response.trim() ? result.response : 'I could not answer that just now. Please try again.';
+      const result = await askGemini(question);
+      reply.textContent =
+        typeof result.response === 'string' && result.response.trim()
+          ? result.response
+          : 'I could not answer that just now. Please try again.';
       get('detail-chat-status').textContent = 'Available';
-      chatHistory.push({ role: 'user', content: question }, { role: 'assistant', content: reply.textContent });
+      chatHistory.push(
+        { role: 'user', content: question },
+        { role: 'assistant', content: reply.textContent }
+      );
       if (chatHistory.length > 12) chatHistory.splice(0, chatHistory.length - 12);
     } catch (error) {
-      reply.textContent = error.publicMessage || `The assistant could not respond just now. Please try again or email ${email}.`;
-      get('detail-chat-status').textContent = error.status === 429 ? 'Usage limit reached' : 'Connection issue';
+      await showProfileEntry(question, reply, error.publicMessage ||
+        `The assistant could not respond just now. Please try again or email ${email}.`);
+      get('detail-chat-status').textContent =
+        error.status === 429 ? 'Usage limit reached' : 'Connection issue';
       if ([401, 403, 404].includes(error.status)) chatReady = false;
-    }
-    finally {
+    } finally {
       chatBusy = false;
       get('detail-chat-send').disabled = false;
-      dialog.querySelectorAll('[data-question]').forEach((button) => { button.disabled = false; });
+      dialog.querySelectorAll('[data-question]').forEach((button) => {
+        button.disabled = false;
+      });
       const messages = get('detail-chat-messages');
       messages.scrollTop = messages.scrollHeight;
     }
@@ -247,39 +363,71 @@
   });
   get('detail-chat-suggestions').addEventListener('click', (event) => {
     const button = event.target.closest('[data-question]');
-    if (button) void sendChat(button.dataset.question);
+    if (button) void sendChat(button.textContent);
   });
 
-  const contactForm = get('detail-contact-form');
-  contactForm.addEventListener('submit', async (event) => {
+  const form = get('detail-contact-form');
+  const status = get('detail-form-status');
+  // Show the fallback before a visitor spends time composing an enquiry.
+  fetchJSON('/api/config')
+    .then((config) => {
+      if (!config.formspree_endpoint && !status.textContent) {
+        status.textContent = 'Direct delivery is offline. You can still email me using the link here.';
+      }
+    })
+    .catch(() => {}); // Retry when the visitor submits.
+
+  function offerEmail(message) {
+    const draft = document.createElement('a');
+    draft.textContent = 'Open draft in email ↗';
+    draft.addEventListener('click', () => {
+      const { name, email: from, message: body } = Object.fromEntries(new FormData(form));
+      draft.href = 'mailto:' + email + '?subject=Portfolio%20enquiry&body=' +
+        encodeURIComponent([body, '', name, from].join('\n'));
+    });
+    draft.href = 'mailto:' + email;
+    status.replaceChildren(message + ' ', draft);
+  }
+  form.addEventListener('submit', async (event) => {
     event.preventDefault();
-    if (!contactForm.reportValidity()) return;
-    const name = get('detail-contact-name').value.trim();
-    const fromEmail = get('detail-contact-email').value.trim();
-    const message = get('detail-contact-message').value.trim();
-    const status = get('detail-form-status');
-    const submit = contactForm.querySelector('[type="submit"]');
-    if (!name || !fromEmail || !message) {
-      status.textContent = 'Please complete all three fields.';
-      return;
-    }
-    submit.disabled = true;
-    status.textContent = 'Preparing your message…';
-    try {
-      let config;
-      try { config = await fetchJSON('/api/config'); } catch { config = {}; }
-      if (!config.formspree_endpoint) {
-        status.textContent = `Message delivery is currently unavailable. Your message has not been sent. Please email ${email} directly using the link above.`;
+    const button = form.querySelector('button');
+    if (button.disabled || !form.reportValidity()) return;
+    const values = Object.fromEntries(new FormData(form));
+    for (const key of Object.keys(values)) {
+      values[key] = values[key].trim();
+      if (!values[key]) {
+        status.textContent = 'Please complete all three fields.';
         return;
       }
-      status.textContent = 'Sending your message…';
-      await fetchJSON(config.formspree_endpoint, {
-        method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify({ name, email: fromEmail, message, _subject: 'Portfolio enquiry' })
+    }
+    button.disabled = true;
+    status.textContent = 'Sending…';
+    try {
+      const config = await fetchJSON('/api/config');
+      if (!config.formspree_endpoint) {
+        offerEmail('Your message hasn’t been sent.');
+        return;
+      }
+      const result = await fetchJSON(config.formspree_endpoint, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({ ...values, _subject: 'Portfolio enquiry' }),
       });
-      status.textContent = 'Message sent. Thanks for reaching out!';
-      contactForm.reset();
-    } catch { status.textContent = `Your message could not be sent. Please try again or email ${email}.`; }
-    finally { submit.disabled = false; }
+      if (result.error || result.errors?.length || result.ok === false) throw Error();
+      status.textContent = 'Thank you. Your message was sent.';
+      form.reset();
+    } catch {
+      offerEmail('I couldn’t confirm delivery. Please try again.');
+    } finally {
+      button.disabled = false;
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches)
+        status.animate(
+          [
+            { opacity: 0, transform: 'translateY(5px)' },
+            { opacity: 1, transform: 'none' },
+          ],
+          { duration: 320 }
+        );
+    }
   });
 })();

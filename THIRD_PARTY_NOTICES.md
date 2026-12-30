@@ -1,6 +1,12 @@
 # Third-party notices
 
-## Design reference and keyboard interaction
+## Current portfolio
+
+Inter Tight and Anton are distributed under the SIL Open Font License. See licenses/inter-tight.txt and licenses/anton.txt.
+
+The Palmivo WebM and workbench photo come from aniketsidhu123/Palmivo (docs/media). The credit charts come from aniketsidhu123/CodeAlpha_Credit_Scoring_Model (assets). The earth texture comes from aniketsidhu123/ISRO_Hackathon_IR_Enhancement (public). The chess composition and exoplanet backdrop are original AI-generated illustrations. The portrait comes from Aniket's enhanced photograph.
+
+## Legacy keyboard assets
 
 Reference: GitSkins “naresh-keyboard”, adapted from Naresh Khatri's 3D portfolio.
 Original: https://github.com/Naresh-Khatri/3d-portfolio
@@ -10,9 +16,9 @@ GitSkins source/provenance:
 https://www.gitskins.com/portfolio-templates/naresh-keyboard/SOURCE.md
 https://www.gitskins.com/portfolio-templates/naresh-keyboard/PERMISSION.md
 
-GitSkins records direct permission from Naresh Khatri to adapt and distribute its template with creator credit retained. The site footer credits Naresh Khatri and GitSkins.
+GitSkins records direct permission from Naresh Khatri to adapt and distribute its template with creator credit retained. The previous site credited Naresh Khatri and GitSkins.
 
-This local frontend was rewritten as buildless HTML/CSS/JS. The reference composition, keyboard interaction, key sounds, and visual direction are adapted from the template.
+The previous frontend was rewritten as buildless HTML/CSS/JS. The reference composition, keyboard interaction, key sounds, and visual direction are adapted from the template.
 
 ## Reference scene media
 

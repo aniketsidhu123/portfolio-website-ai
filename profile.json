@@ -1,0 +1,288 @@
+{
+  "name": "Aniket Sidhu",
+  "city": "New Delhi, India",
+  "email": "aniketsidhu425@gmail.com",
+  "github": "https://github.com/aniketsidhu123",
+  "linkedin": "https://www.linkedin.com/in/aniket-sidhu-9bb180373",
+  "summary": "Information Technology undergraduate seeking software engineering and AI/ML internships. I’ve worked on 10+ projects, from browser-based gesture recognition to explainable machine learning, and built automated tests and deployment pipelines for full-stack applications.",
+  "experience": [
+    [
+      "Campus Ambassador · CampusCrew",
+      "December 2026 – Present",
+      "Selected to represent CampusCrew at Maharaja Surajmal Institute of Technology. CampusCrew reported reviewing over 89,000 applications across India."
+    ],
+    [
+      "Machine Learning Intern · CodeAlpha",
+      "10 August 2026 – 10 September 2026 · Remote",
+      "Built MedPredict AI with React, Vite and FastAPI. Random Forest, Logistic Regression and a Keras neural network cover heart disease, diabetes and breast cancer, with SHAP explanations. Automated builds and deployment with Docker and GitHub Actions.",
+      "Compared Logistic Regression, Decision Tree and Random Forest with GridSearchCV on the German Credit dataset. Served credit scores and SHAP explanations through FastAPI and built a Streamlit dashboard for ROC-AUC, confusion matrices and feature importance."
+    ]
+  ],
+  "education": [
+    [
+      "B.Tech in Information Technology",
+      "2024 – 2028 (expected)",
+      "Maharaja Surajmal Institute of Technology (MSIT), GGSIPU, New Delhi. CGPA 8.73/10 through Semester 4. Semester grades (SGPA) in order: 9.08, 7.96, 9.19 and 8.65.",
+      "Coursework includes Data Structures and Algorithms, Object-Oriented Programming, Database Management Systems, Operating Systems and Computer Networks."
+    ]
+  ],
+  "skills": [
+    [
+      "Languages",
+      "Python, JavaScript, TypeScript, HTML, CSS"
+    ],
+    [
+      "AI and machine learning",
+      "Deep learning, neural networks, computer vision, generative AI, LLMs, RAG, explainable AI, SHAP, Grad-CAM, Gemini and Claude APIs"
+    ],
+    [
+      "Libraries and models",
+      "PyTorch, TensorFlow, Keras, scikit-learn, XGBoost, Random Forest, Logistic Regression, Decision Tree, GridSearchCV, OpenCV, YOLOv8, MediaPipe, ONNX Runtime, Hugging Face Transformers"
+    ],
+    [
+      "Web engineering",
+      "FastAPI, Flask, Node.js, Express, React, Next.js, Vite, Streamlit, Tailwind CSS, Three.js, REST APIs, WebSockets"
+    ],
+    [
+      "Data and delivery",
+      "Pandas, NumPy, Jupyter, BeautifulSoup, Playwright, Git, GitHub Actions, Docker, CI/CD, unit testing"
+    ]
+  ],
+  "projects": [
+    {
+      "title": "Teach Chhota",
+      "id": "teach",
+      "url": "https://github.com/aniketsidhu123/Teach-Chhota",
+      "category": "Team project / Ed-tech",
+      "tags": [
+        "React",
+        "Vite",
+        "TypeScript",
+        "Node.js / Express",
+        "Gemini API",
+        "RAG"
+      ],
+      "description": "An offline-first AI learning companion where students in classes 6–12 teach maths and science concepts. First runner-up at Horizon by Hoollow.",
+      "detail": "I contributed to Team Recursive Bytes’ learning companion. Students explain a concept to an AI tutor that spots misconceptions using Gemini. Retrieval over NCERT material grounds follow-up answers. Students track mastery and streaks, while parents and teachers follow progress through dashboards."
+    },
+    {
+      "title": "Palmivo",
+      "id": "palm",
+      "url": "https://github.com/aniketsidhu123/Palmivo",
+      "category": "Computer vision / Spatial CAD",
+      "tags": [
+        "TypeScript",
+        "Three.js",
+        "MediaPipe",
+        "ONNX Runtime Web",
+        "Manifold WASM",
+        "Python"
+      ],
+      "description": "A browser-based CAD workbench for creating and editing 3D solids with webcam hand gestures. Top 40 finalist at HackForge 2K26.",
+      "detail": "Palmivo combines MediaPipe hand tracking and MIT Online TSM gesture shortcuts with a typed command compiler that builds Manifold geometry. It exports STL and OBJ and uses ElevenLabs to read STL inspection findings aloud. With gesture inference running on-device, it reached about 29 camera FPS and 60 render FPS. The gesture model runs locally on the device."
+    },
+    {
+      "title": "Crowd Flow Optimiser",
+      "id": "flow",
+      "url": "https://github.com/aniketsidhu123/GrandPrixGeekRoom",
+      "category": "Computer vision / Crowd digital twin",
+      "tags": [
+        "Python",
+        "FastAPI",
+        "PyTorch",
+        "YOLOv8",
+        "MiDaS",
+        "WebSockets"
+      ],
+      "description": "A real-time crowd digital twin that pairs computer vision with physics simulation to forecast bottlenecks and reroute crowds.",
+      "detail": "The system combines YOLOv8 and MiDaS vision models with a Social Force Model simulation. It generates live density heatmaps, forecasts bottlenecks 15 minutes ahead, and reroutes crowds as conditions change."
+    },
+    {
+      "title": "KAVACH",
+      "id": "risk",
+      "url": "https://github.com/Arpitgit06/NSUT-Finance",
+      "category": "Team project / Fintech",
+      "tags": [
+        "React",
+        "Three.js",
+        "Tailwind CSS",
+        "Framer Motion"
+      ],
+      "description": "A team-built fintech platform that brings fraud detection and loan-default prediction together in a 3D analyst workspace.",
+      "detail": "Our team built the KAVACH Risk Command Center around a Twin Score for fraud and loan-default risk. Analysts can explore a 3D WebGL helix, trace a money-mule network and inspect a fairness and bias dashboard."
+    },
+    {
+      "title": "ExoScope",
+      "id": "exo",
+      "url": "https://github.com/aniketsidhu123/Planetary_Biosignature",
+      "category": "Astrobiology / Explainable AI",
+      "tags": [
+        "Python",
+        "Streamlit",
+        "XGBoost",
+        "YOLOv8",
+        "SHAP"
+      ],
+      "description": "An explainable exoplanet habitability and biosignature-likelihood index that combines NASA Exoplanet Archive data with computer vision.",
+      "detail": "ExoScope combines around 180 physics-grounded features, including Kopparapu habitable-zone boundaries and the Earth Similarity Index, with a tiered surface-imagery pipeline. It uses calibrated XGBoost and Random Forest models, SHAP attribution, and bootstrap confidence intervals. A four-page Streamlit dashboard and 71 tests support the analysis, which reproduced the accepted TRAPPIST-1 e, f, and g habitable-zone classification."
+    },
+    {
+      "title": "Tracelight",
+      "id": "trace",
+      "url": "https://github.com/aniketsidhu123/CodeCubicle",
+      "category": "AI / Data intelligence",
+      "tags": [
+        "Python",
+        "Next.js",
+        "PyTorch",
+        "Hugging Face Transformers",
+        "Playwright"
+      ],
+      "description": "A GPU-accelerated research platform that runs Qwen2.5 locally and streams structured web data into a live dashboard.",
+      "detail": "Tracelight loads Qwen2.5 into local GPU memory and collects web data through Playwright. It streams deduplicated JSON records with per-task progress, and users can export the results as CSV or JSON."
+    },
+    {
+      "title": "TESSERACTZ",
+      "id": "sat",
+      "url": "https://github.com/aniketsidhu123/ISRO_Hackathon_IR_Enhancement",
+      "category": "Team project / Satellite imagery",
+      "tags": [
+        "Python",
+        "FastAPI",
+        "React",
+        "PyTorch",
+        "YOLOv8"
+      ],
+      "description": "A deep-learning pipeline that enhances and colorizes infrared satellite imagery for the Bharatiya Antariksh Hackathon.",
+      "detail": "The pipeline uses CLAHE preprocessing, Real-ESRGAN 4× super-resolution, and neural colorization. YOLOv8 detects objects, Grad-CAM highlights influential regions, and a React dashboard reports PSNR, SSIM, and LPIPS image-quality metrics."
+    },
+    {
+      "title": "CodeAlpha",
+      "id": "code",
+      "category": "Internship / Applied ML",
+      "tags": [
+        "Python",
+        "React",
+        "FastAPI",
+        "SHAP",
+        "Docker"
+      ],
+      "description": "Two applied machine learning projects from my internship at CodeAlpha. One explains health predictions and the other evaluates credit risk.",
+      "detail": "Built MedPredict AI with React, Vite and FastAPI. Random Forest, Logistic Regression and a Keras neural network cover heart disease, diabetes and breast cancer, with SHAP explanations. Automated builds and deployment with Docker and GitHub Actions. Compared Logistic Regression, Decision Tree and Random Forest with GridSearchCV on the German Credit dataset. Served credit scores and SHAP explanations through FastAPI and built a Streamlit dashboard for ROC-AUC, confusion matrices and feature importance.",
+      "url": "https://github.com/aniketsidhu123/CodeAlpha_Disease_Prediction_Model",
+      "credit": "https://github.com/aniketsidhu123/CodeAlpha_Credit_Scoring_Model"
+    }
+  ],
+  "additional": [
+    [
+      "AI Portfolio Website",
+      "HTML, CSS, JavaScript and Flask portfolio with a Gemini assistant.",
+      "https://github.com/aniketsidhu123/portfolio-website-ai"
+    ],
+    [
+      "AmbitionBox Company Scraper",
+      "Multi-page company data collection and CSV export using Python, BeautifulSoup and Pandas.",
+      "https://github.com/aniketsidhu123/ambitionbox-company-scraper"
+    ],
+    [
+      "Eye-Controlled Mouse",
+      "Hands-free cursor control via real-time eye tracking in OpenCV.",
+      "https://github.com/aniketsidhu123/Eye_Controlled_Mouse"
+    ],
+    [
+      "Hand-Controlled Mouse",
+      "Real-time gesture controls for mouse movements and clicks using Python and OpenCV.",
+      "https://github.com/aniketsidhu123/AI_Virtaul_Mouse"
+    ],
+    [
+      "VoiceGuard",
+      "A Python utility for voice-based authentication."
+    ]
+  ],
+  "achievements": [
+    [
+      "Horizon by Hoollow",
+      "First runner-up · National AI in Education hackathon at MSIT · Team Recursive Bytes · October 2026"
+    ],
+    [
+      "HackForge 2K26",
+      "Top 40 finalist among 100 teams · CodeHive national hackathon · ThoughtWorks, Gurugram · November 2026"
+    ],
+    [
+      "Fintechstico V7.0",
+      "Top 10 finalist · October 2026"
+    ],
+    [
+      "CampusCrew Certificate of Excellence",
+      "Recognized for quiz performance · December 2026"
+    ],
+    [
+      "Smart India Hackathon",
+      "Nominated · Team CODEFORGE, MSIT · September 2025"
+    ],
+    [
+      "IEEE MSIT Decode Dilemma",
+      "Finalist · August 2024"
+    ],
+    [
+      "Hack Vortex",
+      "Top 50 · Vortex Tech Fest, JIMS Geek Room · September 2024"
+    ],
+    [
+      "ISTE MSIT Pitch Tank 1.0",
+      "Certificate of Achievement"
+    ],
+    [
+      "DTU STEP",
+      "Certificate of Merit in sustainability poster presentation · October 2023"
+    ]
+  ],
+  "participation": [
+    [
+      "CODEARAMBH 2.0",
+      "24-hour national hackathon at Hi-Tech Institute, Ghaziabad · October 2026"
+    ],
+    [
+      "Bharatiya Antariksh Hackathon",
+      "ISRO and Hack2skill · Team TESSERACTZ idea submission · 2026"
+    ],
+    [
+      "CampusCrew QuizOff",
+      "National AI quiz with 525,000+ students · July 2026"
+    ],
+    [
+      "Unstop",
+      "Samsung Galaxy AI Treasure Hunt 2026 and Matiks Linked"
+    ],
+    [
+      "BVP HEX",
+      "Hackathon at BVCOE · October 2024"
+    ]
+  ],
+  "certifications": [
+    [
+      "Forage job simulations",
+      "Tata GenAI Powered Data Analytics and Walmart Global Tech Advanced Software Engineering (June 2026), Deloitte Australia Technology (July 2025)"
+    ],
+    [
+      "Google Cloud Skills Boost",
+      "Introduction to Generative AI · January 2026"
+    ],
+    [
+      "LinkedIn Learning",
+      "What Is Generative AI? · August 2026"
+    ],
+    [
+      "Anthropic",
+      "Claude Code 101 · July 2026"
+    ],
+    [
+      "HP LIFE",
+      "AI for Beginners (February 2026), Data Science & Analytics (June 2026), Critical Thinking in the AI Era and Introduction to Cybersecurity Awareness"
+    ],
+    [
+      "SkillUp by Simplilearn",
+      "Introduction to Generative AI"
+    ]
+  ]
+}
