@@ -65,7 +65,10 @@
     const step = 1000 / 60;
     const tilt = 4 * Math.PI / 180;
     const cos = Math.cos(tilt), sin = Math.sin(tilt);
-    const entry = 320; // The arrow passes over the scroll link on the left.
+    // The arrow passes over the scroll link before entering the photograph.
+    // Switch on the midpoints between reference frames 117/118 and 161/162.
+    const entry = (117.5 - 108) * 1000 / 30;
+    const exit = (161.5 - 108) * 1000 / 30;
     const history = [];
     let frame = 0, time = 0, lastPush = 0, demo = null;
     function sample(ms) {
@@ -129,16 +132,23 @@
         updateFold(point);
         // Follow the crosshair with a short delay and carry momentum through
         // turns. Use the same lag for recorded, mouse and touch movement.
-        const tx = point ? (point.x - (focus?.x ?? point.x)) * 0.325 : 0;
-        const ty = point ? (point.y - (focus?.y ?? point.y)) * 0.325 : 0;
+        const tx = point ? (point.x - (focus?.x ?? point.x)) * 0.32 : 0;
+        const ty = point ? (point.y - (focus?.y ?? point.y)) * 0.32 : 0;
         if (point) {
           focus ||= { x: point.x, y: point.y };
           focus.x += tx;
           focus.y += ty;
         } else focus = null;
         const active = point && !point.outside;
-        const px = active ? focus.x : -100, py = active ? focus.y : -100;
-        const radius = 54;
+        const speed = Math.min(1.6, Math.hypot(tx, ty) / 7);
+        const moving = smooth(speed * 3);
+        const px = active ? focus.x - moving : -100;
+        const py = active ? focus.y - 2 * moving : -100;
+        const radius = 52.5;
+        // The ridges roll around the crosshair on a sweep. Ease the spin
+        // out when the pointer stops so the photo settles under a held cursor.
+        const spin = 0.16 * moving;
+        const strength = 6.4 * (1 - 0.15 * (speed - 0.7));
         for (let row = 0, i = 0; row < n; row++) {
           const y = (row + 0.5) * pitch - py;
           for (let col = 0; col < n; col++, i++) {
@@ -156,14 +166,16 @@
             if (d2 < radius * radius) {
               const d = Math.sqrt(d2) || 0.001;
               const weight = 1 - d / radius;
-              const impulse = 5.3 * weight ** 1.78 / d;
-              u += rx * impulse + tx * 0.177 * weight;
-              v += ry * impulse + ty * 0.177 * weight;
+              const impulse = strength * weight * weight / d;
+              u += (rx - ry * spin) * impulse + tx * 0.19 * weight;
+              v += (ry + rx * spin) * impulse + ty * 0.19 * weight;
             }
             // A quick initial rebound gives way to a slower closing fold.
-            const back = 0.022 + 0.076 * Math.min(1, (a * a + b * b) / 1600);
-            vx[i] = u * 0.905 - a * 0.044;
-            vy[i] = v * 0.905 - b * 0.044;
+            const stretch = Math.min(1, (a * a + b * b) / 1600);
+            const back = 0.038 + 0.057 * stretch;
+            const inertia = 0.918 + 0.027 * stretch;
+            vx[i] = u * inertia - a * 0.044;
+            vy[i] = v * inertia - b * 0.044;
             dx[i] = a * (1 - back) + vx[i];
             dy[i] = b * (1 - back) + vy[i];
           }
@@ -173,20 +185,26 @@
         output.fill(0);
         const scale = 2 / pitch;
         const age = fold ? fold.age + fraction : 0;
-        const curl = smooth((age - 6) / 12) * (1 - smooth((age - 28) / 52));
+        const curl = smooth((age - 6) / 12) * (1 - smooth((age - 40) / 40));
+        const rebound = 0.22 * smooth((age - 16) / 16);
+        const reflection = Math.cos((age - 14) * 0.23) * 85 * curl;
         for (let row = 0, i = 0; row < n; row++) {
           for (let col = 0; col < n; col++, i++) {
             let a = fromX[i] + (dx[i] - fromX[i]) * fraction;
             let b = fromY[i] + (dy[i] - fromY[i]) * fraction;
+            let light = 0;
             if (curl) {
               const { x, y, ux, uy, radius } = fold;
               const u = ((col + 0.5) * pitch - x) / radius;
               const v = ((row + 0.5) * pitch - y) / radius;
-              const along = u * ux + v * uy;
+              const along = u * ux + v * uy - rebound;
               const across = (v * ux - u * uy) * (2.1 + 0.4 * along);
               const r2 = along * along + across * across;
               if (r2 < 1) {
-                const pull = curl * radius * smooth((1 - r2) * 1.55) * (0.40 - 0.12 * along);
+                // The highlight switches sides as the curved edge recoils.
+                const edge = Math.abs(r2 - 0.83);
+                if (edge < 0.17) light = reflection * across * smooth(1 - edge / 0.17);
+                const pull = curl * radius * smooth((1 - r2) * 1.85) * (0.33 - 0.16 * along);
                 a += pull * ux;
                 b += pull * uy;
               }
@@ -199,6 +217,13 @@
             output[dest + 1] = color[src + 1];
             output[dest + width] = color[src + width];
             output[dest + width + 1] = color[src + width + 1];
+            if (light) {
+              for (let p = dest; p <= dest + width; p += width) {
+                for (let k = 0; k < 8; k++) {
+                  if (k % 4 !== 3) pixels.data[p * 4 + k] += light;
+                }
+              }
+            }
           }
         }
         // Bridge sub-pixel cracks in the returning rows, leaving the broader
@@ -244,7 +269,7 @@
     function pointAt(ms) {
       if (demo !== null) {
         const point = sample(ms);
-        point.outside = ms - demo < entry || point.x < 0;
+        point.outside = ms - demo < entry || ms - demo >= exit;
         return point;
       }
       while (history.length > 1 && history[1].time <= ms) history.shift();
@@ -266,7 +291,7 @@
         if (now - demo >= 2800) return reset();
         const { x, y } = sample(now);
         cursor.hidden = false;
-        cursor.classList.toggle('cross', now - demo >= entry && x >= 0);
+        cursor.classList.toggle('cross', now - demo >= entry && now - demo < exit);
         cursor.style.transform = 'translate(' + (x / 2.4 - 50) + '%, ' + (y / 2.4 - 50) + '%)';
       }
       // Integrate at 60 Hz regardless of the refresh rate, then interpolate
