@@ -15,15 +15,12 @@
   const portraitScreen = matchMedia('(orientation: portrait)');
   const intro = one('#intro');
   const opening = root.classList.contains('opening');
-  let preview = opening && !reduced.matches;
-  function enter(event) {
-    if (event) preview = false;
+  function enter() {
     if (!root.classList.contains('opening')) return;
     root.classList.remove('opening');
     try {
       sessionStorage.setItem('seen-eyes', '1');
     } catch {}
-    loadPortrait();
   }
   if (opening) {
     intro.onclick = enter;
@@ -44,170 +41,314 @@
     { passive: true }
   );
 
-  // Refract only the pixels inside the tilted portrait. The actual image remains
-  // underneath for browsers without WebGL and when the lens settles.
-  function portrait() {
-    const card = one('.portrait'),
-      img = one('#headshot'),
-      canvas = one('.portrait canvas');
-    if (reduced.matches) return;
-    const gl = canvas.getContext('webgl', { alpha: false, antialias: false });
-    if (!gl) return;
-    const program = gl.createProgram();
-    function shader(kind, source) {
-      const s = gl.createShader(kind);
-      gl.shaderSource(s, source);
-      gl.compileShader(s);
-      gl.attachShader(program, s);
-    }
-    shader(
-      gl.VERTEX_SHADER,
-      `attribute vec2 position;
-      varying vec2 st;
-      void main(){gl_Position=vec4(position,0.,1.);st=vec2(.5+.5*position.x,.5-.5*position.y);}`
-    );
-    shader(
-      gl.FRAGMENT_SHADER,
-      `precision mediump float;
-      uniform sampler2D photo;
-      uniform vec4 trail[7];
-      uniform float crop;
-      varying vec2 st;
-      void main(){
-        vec2 p=st;
-        float light=0.;
-        for(int i=0;i<7;i++){
-          vec2 v=st-trail[i].xy;
-          vec2 drag=trail[i].zw;
-          float speed=length(drag);
-          float r=length(v);
-          float lens=1.-smoothstep(.045,.225,r);
-          float rim=1.-smoothstep(0.,.025,abs(r-.17));
-          vec2 curl=vec2(-v.y,v.x);
-          p-=lens*(drag*.108+speed*(.32*v+.28*curl));
-          light+=speed*rim*dot(v,vec2(-.55,-.85));
-        }
-        p=clamp(p,0.,1.);
-        vec4 c=texture2D(photo,vec2(p.x,.45*(1.-crop)+p.y*crop));
-        gl_FragColor=vec4(c.rgb+light,1.);
-      }`
-    );
-    gl.linkProgram(program);
-    if (!gl.getProgramParameter(program, gl.LINK_STATUS)) return;
-    gl.useProgram(program);
-    const position = gl.getAttribLocation(program, 'position');
-    gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
-    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
-    gl.enableVertexAttribArray(position);
-    gl.vertexAttribPointer(position, 2, gl.FLOAT, false, 0, 0);
-    gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
-    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
-    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
-    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
-    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, img);
-    gl.uniform1f(gl.getUniformLocation(program, 'crop'), img.naturalWidth / img.naturalHeight);
-    const trail = gl.getUniformLocation(program, 'trail[0]');
-    const data = new Float32Array(7 * 4);
-    const marks = [];
-    // One short pass follows the pointer in the recording. A real pointer
-    // takes over immediately and a skipped intro never starts the pass.
+  // The recorded pass runs from frames 108–175 at 30 fps. Coordinates are
+  // relative to the tilted photo on a 240-unit square, including the approach
+  // and exit. Interpolate the samples so the demo follows the display clock.
+  function portraitMotion() {
+    const card = one('.portrait');
+    const photo = one('#headshot');
+    const canvas = card.querySelector('canvas');
+    const cursor = one('.portrait-cursor');
+    const ctx = canvas.getContext('2d', { willReadFrequently: true });
+    if (!ctx) return;
     const path = [
-      [0, 0, 0.6],
-      [210, 0.35, 0.6],
-      [540, 0.63, 0.43],
-      [870, 0.53, 0.27],
-      [1200, 0.54, 0.7],
-      [1400, 0.27, 0.94],
+      [-137,24], [-121,23], [-101,22], [-82,25], [-60,32], [-42,44], [-23,61], [1,82],
+      [19,97], [36,112], [46,119], [58,127], [66,135], [75,140], [81,143], [89,146],
+      [96,148], [105,150], [113,151], [119,152], [124,151], [130,148], [137,141], [144,137],
+      [151,131], [158,122], [163,112], [168,103], [172,93], [175,84], [176,74], [173,64],
+      [168,54], [159,41], [148,31], [139,25], [128,27], [121,38], [116,60], [113,86],
+      [110,122], [106,152], [101,176], [96,198], [96,214], [96,228], [98,236], [98,238],
+      [94,238], [80,235], [60,226], [40,219], [23,212], [1,204], [-18,194], [-32,184],
+      [-42,172], [-47,160], [-48,147], [-52,133], [-57,122], [-68,114], [-88,105],
+      [-114,103], [-127,101], [-137,102], [-147,106], [-149,110],
     ];
-    const start = performance.now() + 850;
-    let raf = 0;
-    function add(x, y, now) {
-      // Retain one sample per 100ms plus a live tip, independent of refresh rate.
-      if (marks.length > 1 && now - marks[1].time < 100) marks.shift();
-      const prev = marks[0];
-      const dx = x - (prev?.x ?? x);
-      const dy = y - (prev?.y ?? y);
-      const scale = Math.max(0.12, Math.hypot(dx, dy));
-      const active = prev && now - prev.time < 200;
-      marks.unshift({ x, y, time: now, dx: active ? dx / scale : 0, dy: active ? dy / scale : 0 });
-      if (marks.length > 7) marks.pop();
+    const step = 1000 / 60;
+    const tilt = 4 * Math.PI / 180;
+    const cos = Math.cos(tilt), sin = Math.sin(tilt);
+    const entry = 320; // The arrow passes over the scroll link on the left.
+    const history = [];
+    let frame = 0, time = 0, lastPush = 0, demo = null;
+    function sample(ms) {
+      const f = clamp((ms - demo) * 0.03, 0, path.length - 1);
+      const i = Math.min(Math.floor(f), path.length - 2);
+      const [x, y] = path[i], [u, v] = path[i + 1];
+      return { x: x + (u - x) * (f - i), y: y + (v - y) * (f - i) };
+    }
+
+    // Move actual samples of the portrait. Each sample carries a 2 × 2 patch.
+    // Compression packs the dots into a dark edge. Expansion opens the fine
+    // parallel lines behind it. The lettering is a separate, stationary layer.
+    function makeField() {
+      const n = compact.matches ? 192 : 264;
+      const width = n * 2;
+      canvas.width = canvas.height = width;
+      const side = photo.naturalWidth;
+      ctx.fillStyle = '#cbcbcb';
+      ctx.fillRect(0, 0, width, width);
+      ctx.save();
+      const mask = one('#portrait-mask path');
+      ctx.scale(width / 650, width / 650);
+      ctx.clip(new Path2D(mask.getAttribute('d')));
+      ctx.drawImage(photo, 0, (photo.naturalHeight - side) * 0.45, side, side, 0, 0, 650, 650);
+      ctx.restore();
+      const pixels = ctx.getImageData(0, 0, width, width);
+      const output = new Uint32Array(pixels.data.buffer);
+      const color = output.slice();
+      const dx = new Float32Array(n * n), dy = dx.slice();
+      const vx = dx.slice(), vy = dx.slice(), fromX = dx.slice(), fromY = dx.slice();
+      const exposure = new Uint8Array(n * n);
+      const pitch = 240 / n;
+      const trail = [];
+      let fold = null;
+      // A tight reversal traps a slower fold between the two passes. The
+      // recording shows it closing over the hair even after the pointer exits.
+      // Estimate the turn's axis and scale from the last 14 video frames.
+      function updateFold(point) {
+        if (fold && ++fold.age > 80) fold = null;
+        if (!point || point.outside) {
+          trail.length = 0;
+          return;
+        }
+        trail.push(point);
+        if (trail.length > 29) trail.shift();
+        if (trail.length < 29 || fold) return;
+        const a = trail[0], b = trail[14];
+        const ax = a.x - b.x, ay = a.y - b.y;
+        const bx = point.x - b.x, by = point.y - b.y;
+        const before = Math.hypot(ax, ay), after = Math.hypot(bx, by);
+        if (Math.min(before, after) < 35 || ax * bx + ay * by < before * after * 0.8) return;
+        const u = (ax + bx) / 2, v = (ay + by) / 2;
+        const length = Math.hypot(u, v);
+        fold = {
+          x: b.x + u / 2, y: b.y + v / 2, ux: u / length, uy: v / length,
+          radius: clamp(length / 2, 26, 48), age: 0,
+        };
+      }
+      let focus = null;
+      function advance(point) {
+        updateFold(point);
+        // Follow the crosshair with a short delay and carry momentum through
+        // turns. Use the same lag for recorded, mouse and touch movement.
+        const tx = point ? (point.x - (focus?.x ?? point.x)) * 0.325 : 0;
+        const ty = point ? (point.y - (focus?.y ?? point.y)) * 0.325 : 0;
+        if (point) {
+          focus ||= { x: point.x, y: point.y };
+          focus.x += tx;
+          focus.y += ty;
+        } else focus = null;
+        const active = point && !point.outside;
+        const px = active ? focus.x : -100, py = active ? focus.y : -100;
+        const radius = 54;
+        for (let row = 0, i = 0; row < n; row++) {
+          const y = (row + 0.5) * pitch - py;
+          for (let col = 0; col < n; col++, i++) {
+            const x = (col + 0.5) * pitch - px;
+            // As the front passes, let the still photo close any hairline
+            // gaps while the displaced rows continue to curl back into place.
+            if (x * x + y * y < radius * radius) exposure[i] = 255;
+            else if (exposure[i]) exposure[i] = Math.max(0, exposure[i] - 10);
+            const a = dx[i], b = dy[i];
+            fromX[i] = a;
+            fromY[i] = b;
+            let u = vx[i], v = vy[i];
+            const rx = x + a, ry = y + b;
+            const d2 = rx * rx + ry * ry;
+            if (d2 < radius * radius) {
+              const d = Math.sqrt(d2) || 0.001;
+              const weight = 1 - d / radius;
+              const impulse = 5.3 * weight ** 1.78 / d;
+              u += rx * impulse + tx * 0.177 * weight;
+              v += ry * impulse + ty * 0.177 * weight;
+            }
+            // A quick initial rebound gives way to a slower closing fold.
+            const back = 0.022 + 0.076 * Math.min(1, (a * a + b * b) / 1600);
+            vx[i] = u * 0.905 - a * 0.044;
+            vy[i] = v * 0.905 - b * 0.044;
+            dx[i] = a * (1 - back) + vx[i];
+            dy[i] = b * (1 - back) + vy[i];
+          }
+        }
+      }
+      function draw(fraction, opacity) {
+        output.fill(0);
+        const scale = 2 / pitch;
+        const age = fold ? fold.age + fraction : 0;
+        const curl = smooth((age - 6) / 12) * (1 - smooth((age - 28) / 52));
+        for (let row = 0, i = 0; row < n; row++) {
+          for (let col = 0; col < n; col++, i++) {
+            let a = fromX[i] + (dx[i] - fromX[i]) * fraction;
+            let b = fromY[i] + (dy[i] - fromY[i]) * fraction;
+            if (curl) {
+              const { x, y, ux, uy, radius } = fold;
+              const u = ((col + 0.5) * pitch - x) / radius;
+              const v = ((row + 0.5) * pitch - y) / radius;
+              const along = u * ux + v * uy;
+              const across = (v * ux - u * uy) * (2.1 + 0.4 * along);
+              const r2 = along * along + across * across;
+              if (r2 < 1) {
+                const pull = curl * radius * smooth((1 - r2) * 1.55) * (0.40 - 0.12 * along);
+                a += pull * ux;
+                b += pull * uy;
+              }
+            }
+            const x = col * 2 + Math.round(a * scale);
+            const y = row * 2 + Math.round(b * scale);
+            if (x < 0 || y < 0 || x >= width - 1 || y >= width - 1) continue;
+            const src = 2 * (row * width + col), dest = y * width + x;
+            output[dest] = color[src];
+            output[dest + 1] = color[src + 1];
+            output[dest + width] = color[src + width];
+            output[dest + width + 1] = color[src + width + 1];
+          }
+        }
+        // Bridge sub-pixel cracks in the returning rows, leaving the broader
+        // openings intact. Read ahead so the fill never spreads into the wake.
+        for (let i = 0; i < output.length; i++) {
+          if (output[i]) continue;
+          const cell = (Math.floor(i / width) >> 1) * n + ((i % width) >> 1);
+          const alpha = Math.min(255, exposure[cell] * 2);
+          output[i] = output[i + width] || output[i + 1] || ((alpha << 24) | 0xcbcbcb);
+        }
+        // Fade in this buffer so the browser doesn't switch compositing
+        // modes mid-animation as the last few rows settle.
+        if (opacity < 1) {
+          for (let i = 3; i < pixels.data.length; i += 4) pixels.data[i] *= opacity;
+        }
+        ctx.putImageData(pixels, 0, 0);
+      }
+      function clear() {
+        focus = null;
+        fold = null;
+        trail.length = 0;
+        for (const values of [dx, dy, vx, vy, fromX, fromY, exposure]) values.fill(0);
+      }
+      return { advance, draw, clear };
+    }
+
+    // Read the photo once while the cover is still closed. A new pass only
+    // needs to reset the motion, never decode or sample the image again.
+    const particles = makeField();
+    function cancelDemo() {
+      demo = null;
+      cursor.hidden = true;
+      card.classList.remove('playing');
+    }
+    function reset() {
+      cancelDemo();
+      cancelAnimationFrame(frame);
+      frame = time = lastPush = 0;
+      history.length = 0;
+      particles.clear();
+      canvas.hidden = true;
+    }
+    function pointAt(ms) {
+      if (demo !== null) {
+        const point = sample(ms);
+        point.outside = ms - demo < entry || point.x < 0;
+        return point;
+      }
+      while (history.length > 1 && history[1].time <= ms) history.shift();
+      const [a, b] = history;
+      if (!a || a.time > ms) return null;
+      if (a.end) {
+        history.shift();
+        return null;
+      }
+      if (!b || b.end || b.time - a.time > 80) return a;
+      const t = (ms - a.time) / (b.time - a.time);
+      return { x: a.x + (b.x - a.x) * t, y: a.y + (b.y - a.y) * t };
     }
     function paint(now) {
-      const elapsed = now - start;
-      if (scrollY > 100 || reduced.matches || elapsed > path.at(-1)[0]) preview = false;
-      if (preview) {
-        const i = Math.max(1, path.findIndex(([t]) => t >= elapsed));
-        const [t, x, y] = path[i - 1];
-        const [end, u, v] = path[i];
-        const p = clamp((elapsed - t) / (end - t));
-        add(x + p * (u - x), y + p * (v - y), now);
+      frame = 0;
+      if (document.hidden || reduced.matches || scrollY > innerHeight) return reset();
+      if (demo !== null && now >= demo) {
+        // Hold the arrow at its exit point until the photo has settled.
+        if (now - demo >= 2800) return reset();
+        const { x, y } = sample(now);
+        cursor.hidden = false;
+        cursor.classList.toggle('cross', now - demo >= entry && x >= 0);
+        cursor.style.transform = 'translate(' + (x / 2.4 - 50) + '%, ' + (y / 2.4 - 50) + '%)';
       }
-      if (!marks.length || now - marks[0].time > 720 || reduced.matches || gl.isContextLost()) {
-        canvas.style.display = 'none';
-        raf = 0;
-        return;
+      // Integrate at 60 Hz regardless of the refresh rate, then interpolate
+      // the last two positions on faster displays. Bound catch-up after stalls.
+      time = Math.max(time, now - step * 6);
+      while (time + step <= now + 0.001) {
+        time += step;
+        const point = pointAt(time);
+        if (point && !point.outside) lastPush = time;
+        if (lastPush || point) particles.advance(point);
       }
-      const size = Math.min(compact.matches ? 600 : 960, Math.round(card.offsetWidth * devicePixelRatio));
-      if (canvas.width !== size) {
-        canvas.width = canvas.height = size;
-        gl.viewport(0, 0, size, size);
+      if (lastPush) {
+        const age = now - lastPush;
+        if (age > 1000 && !history.length) return reset();
+        particles.draw(clamp((now - time) / step), 1 - smooth((age - 630) / 370));
+        canvas.hidden = false;
       }
-      canvas.style.display = 'block';
-      marks.forEach((m, i) => {
-        const fade = (1 - clamp((now - m.time) / 720)) ** 2;
-        data.set([m.x, m.y, m.dx * fade, m.dy * fade], i * 4);
-      });
-      gl.uniform4fv(trail, data);
-      gl.drawArrays(gl.TRIANGLES, 0, 3);
-      raf = requestAnimationFrame(paint);
+      // Rest on a stationary crosshair without spending frames until it moves.
+      if (history.length && now - history.at(-1).time > 1200) return;
+      if (demo !== null || history.length || lastPush) frame = requestAnimationFrame(paint);
     }
-    const move = (e) => {
-      if (reduced.matches || e.pointerType === 'touch') return;
-      preview = false;
-      // The image fills the rotated square. Local coordinates already undo
-      // its tilt, unlike coordinates relative to the axis-aligned screen box.
-      add(e.offsetX / card.clientWidth, e.offsetY / card.clientHeight, performance.now());
-      if (!raf) raf = requestAnimationFrame(paint);
-    };
-    card.addEventListener('pointermove', move);
-    card.addEventListener('pointerdown', move);
-    // Pointer events stop when a browser starts panning. Passive touches let
-    // the lens follow a finger while the browser still owns momentum and zoom.
-    const touchLens = (event) => {
-      if (event.touches.length !== 1 || reduced.matches) return;
-      preview = false;
-      const finger = event.touches[0];
-      const rect = card.getBoundingClientRect();
-      const dx = (finger.clientX - rect.left - rect.width / 2) / card.clientWidth;
-      const dy = (finger.clientY - rect.top - rect.height / 2) / card.clientHeight;
-      const tilt = 4 * Math.PI / 180;
-      add(0.5 + dx * Math.cos(tilt) - dy * Math.sin(tilt),
-          0.5 + dx * Math.sin(tilt) + dy * Math.cos(tilt), performance.now());
-      if (!raf) raf = requestAnimationFrame(paint);
-    };
-    card.addEventListener('touchstart', touchLens, { passive: true });
-    card.addEventListener('touchmove', touchLens, { passive: true });
-    if (preview)
-      setTimeout(() => {
-        if (preview && !raf) raf = requestAnimationFrame(paint);
-      }, 850);
-  }
-  // Keep shader compilation out of the eye animation's first frames.
-  function loadPortrait() {
-    if (!preview && !compact.matches) {
-      // Skipping with the wheel should never wait for WebGL to initialize.
-      one('.portrait').addEventListener('pointermove', prepareLens, { once: true });
-      return;
+    function wake() {
+      if (frame || reduced.matches) return;
+      time = (demo ?? performance.now()) - step;
+      frame = requestAnimationFrame(paint);
     }
-    prepareLens();
+    function preview(delay) {
+      if (scrollY || document.hidden || reduced.matches) return;
+      reset();
+      demo = performance.now() + delay;
+      card.classList.add('playing');
+      wake();
+    }
+    function track(event) {
+      if (reduced.matches) return;
+      const box = card.getBoundingClientRect();
+      const x = (event.clientX - box.left - box.width / 2) * 240 / card.clientWidth;
+      const y = (event.clientY - box.top - box.height / 2) * 240 / card.clientHeight;
+      history.push({ x: 120 + x * cos - y * sin, y: 120 + x * sin + y * cos, time: performance.now() });
+      wake();
+    }
+    function release() {
+      const last = history.at(-1);
+      if (!last || last.end) return;
+      // Let the buffered path finish, including a tap shorter than one frame.
+      history.push({ end: true, time: Math.max(performance.now(), last.time + step) });
+      wake();
+    }
+    if (opening) intro.addEventListener('animationend', (event) => {
+      if (event.animationName === 'leave') preview(400);
+    });
+    function interrupt() {
+      if (demo === null) return;
+      if (lastPush) cancelDemo();
+      else reset();
+    }
+    for (const type of ['pointermove', 'pointerdown', 'wheel', 'keydown', 'scroll'])
+      window.addEventListener(type, interrupt, { passive: true, capture: true });
+    card.addEventListener('pointermove', (event) => {
+      if (event.pointerType !== 'touch') track(event);
+    });
+    card.addEventListener('pointerleave', release);
+    card.addEventListener('pointercancel', release);
+    for (const type of ['touchstart', 'touchmove'])
+      card.addEventListener(type, (event) => {
+        if (event.touches.length === 1) track(event.touches[0]);
+        else release();
+      }, { passive: true });
+    for (const type of ['touchend', 'touchcancel'])
+      card.addEventListener(type, release, { passive: true });
+    card.addEventListener('click', (event) => {
+      if (!event.detail) preview(0);
+    });
+    card.disabled = reduced.matches;
+    reduced.addEventListener('change', () => {
+      card.disabled = reduced.matches;
+      reset();
+    });
+    document.addEventListener('visibilitychange', reset);
+    window.addEventListener('blur', reset);
   }
-  function prepareLens() {
-    one('#headshot')
-      .decode()
-      .then(portrait)
-      .catch(() => {});
-  }
-  if (!opening) loadPortrait();
+  one('#headshot').decode().then(portraitMotion).catch(() => {});
 
   const work = one('#work'),
     stage = one('.work-stage'),

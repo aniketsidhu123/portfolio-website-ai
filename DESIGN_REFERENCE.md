@@ -5,7 +5,7 @@ The design follows the supplied desktop recording, `Video-39445.mp4`. The timest
 | Time | Scene | What to check |
 | --- | --- | --- |
 | 0:00–0:03 | Opening | The pupils glance and blink. A horizontal slit opens onto ivory. Skip by clicking, pressing a key or scrolling. |
-| 0:03–0:06 | Portrait | The tilted monochrome image responds to pointer movement. The name switches from black fill to outlines over the jacket. |
+| 0:03–0:06 | Portrait | The clear monochrome portrait parts around a white crosshair. The displaced points curl into ridges, then settle back into the photograph. The outlined name stays sharp. |
 | 0:06–0:18 | Work | The vertical WORK capsule expands into a dark gallery. Scroll or use the arrows in either direction. A project view returns to its own frame. |
 | 0:18–0:23 | About | Staged typography and inline images lead into the CampusCrew role. The separate quiz award appears in the résumé. |
 | 0:23–0:28 | Expertise | Four translucent cards rise over the pinned heading. Each opens a related project. |
@@ -13,7 +13,11 @@ The design follows the supplied desktop recording, `Video-39445.mp4`. The timest
 
 ## Interaction and accessibility
 
-The intro runs once per tab. The portrait follows a mouse or finger and falls back to a static photograph without WebGL. Native touch scrolling drives the same scenes as the desktop wheel. In portrait orientation, expertise cards form two rows, project captions sit below the previews and the chess scene expands into a blurred background. The layout makes room for the full contact form on short screens.
+The intro runs once per tab. The opening demonstration follows the cursor in the 30 fps recording. Frames 108–117 approach from the left. Frames 118–147 curve across the face and back over the hair. Frames 148–162 drop to the jacket and exit left. The portrait settles through frame 190. Points where the cursor disappears against gray are interpolated from the motion around them.
+
+Moving the pointer, touching the screen or scrolling interrupts the demonstration. A mouse or finger drives the same effect directly. Focus the portrait and press Enter or Space to replay. Reduced motion keeps a still photograph. The portrait uses Canvas 2D and works without WebGL.
+
+Native touch scrolling drives the same scenes as the desktop wheel. In portrait orientation, expertise cards form two rows, project captions sit below the previews and the chess scene expands into a blurred background. The layout makes room for the full contact form on short screens.
 
 Reduced motion skips the intro, pinning and automatic playback. Projects and expertise cards then appear in ordinary document order. The menu, résumé, project views and assistant support Escape and return focus to their opener.
 
@@ -23,7 +27,7 @@ Desktop wheel input moves the document continuously. The gallery uses a single c
 
 With the local site running, use the mouse wheel from the opening through the footer and back. All eight projects, four expertise cards and the form should be reachable without opening the menu. Opening a project and pressing Escape should preserve the scroll position.
 
-With Chrome and Playwright installed, run `node tests/scroll.cjs` for wheel input and `node tests/touch.cjs` for phone swipes. The checks cover both directions with standard and reduced motion. They use Flask at port 5000 by default. Pass `http://127.0.0.1:4173/` as the first argument to use the Node preview instead.
+With Chrome and Playwright installed, run `node tests/portrait.cjs` for the opening and pointer interaction, `node tests/scroll.cjs` for wheel input and `node tests/touch.cjs` for phone swipes. The checks cover standard and reduced motion. They use Flask at port 5000 by default. Pass `http://127.0.0.1:4173/` as the first argument to use the Node preview instead.
 
 ## Content
 

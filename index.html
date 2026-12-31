@@ -44,12 +44,27 @@
     <div class="opening-track">
       <section class="hero" id="home" aria-label="Aniket Sidhu, software engineering and AI">
         <div class="composition">
+          <svg width="0" height="0" class="defs" aria-hidden="true"><defs>
+            <!-- One silhouette for the still photograph and the moving points. -->
+            <clipPath id="portrait-mask" clipPathUnits="objectBoundingBox">
+              <path transform="scale(.00153846)" d="M0,650V596 Q36,581 89,565T171,539 Q171,503 182,487L213,464
+                Q196,445 195,404 Q169,405 177,314 Q176,300 197,310 L194,251
+                Q186,209 190,197 Q194,174 217,162 Q201,151 193,171 Q198,152 210,152
+                Q195,144 187,156 Q198,140 213,145 L200,136 L215,139 Q227,102 266,93 L295,81
+                L300,85 L311,76 L315,82 Q342,69 345,86 L355,81 L360,88 Q382,78 403,95
+                Q419,83 428,94 L423,101 Q437,88 449,105 L439,102 Q443,116 454,119
+                Q471,130 465,152 Q488,166 478,178 L482,177 L474,191 Q482,205 473,214
+                Q481,234 452,324 L452,340 Q470,329 468,347 L461,391 Q453,419 442,426
+                Q432,481 409,487 L411,524 L419,538 Q477,551 548,594 Q621,609 650,624 V650Z"/>
+            </clipPath>
+          </defs></svg>
           <h1 class="name" aria-label="Aniket Sidhu"><svg viewBox="0 0 1000 220" aria-hidden="true"><text x="0" y="211" textLength="994" lengthAdjust="spacingAndGlyphs">ANIKET</text></svg></h1>
-          <div class="portrait">
+          <button class="portrait" type="button" aria-label="Animate portrait of Aniket Sidhu">
             <img id="headshot" width="1420" height="2524" src="assets/portrait.webp" alt="Aniket Sidhu" fetchpriority="high">
-            <canvas aria-hidden="true"></canvas>
-            <div class="name outline" aria-hidden="true"><svg viewBox="0 0 1000 220"><text x="0" y="211" textLength="994" lengthAdjust="spacingAndGlyphs">ANIKET</text></svg></div>
-          </div>
+            <canvas aria-hidden="true" hidden></canvas>
+            <span class="name outline" aria-hidden="true"><svg viewBox="0 0 1000 220"><text x="0" y="211" textLength="994" lengthAdjust="spacingAndGlyphs">ANIKET</text></svg></span>
+          </button>
+          <span class="portrait-cursor" aria-hidden="true" hidden></span>
           <a href="#work" class="cue">Scroll to<br>explore the<br>frames<span aria-hidden="true">↓</span></a>
           <span class="vertical" aria-hidden="true">01 — 06</span>
         </div>

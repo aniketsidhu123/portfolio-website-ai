@@ -314,14 +314,20 @@ html:has(dialog[open]) {
   transform: rotate(-4deg);
 }
 .portrait {
+  --cross: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='17' height='17'%3E%3Cpath d='M8.5 1V16M1 8.5H16' stroke='white' stroke-width='1.6'/%3E%3C/svg%3E");
+  cursor: var(--cross) 8 8, crosshair;
   position: absolute;
   top: calc(var(--size) * -0.5);
   left: calc(var(--size) * -0.5);
   width: var(--size);
   height: var(--size);
   overflow: hidden;
-  background: #cfcdc8;
-  cursor: crosshair;
+  background: #d0d0d0;
+  appearance: none;
+  border-radius: 0;
+}
+.portrait img {
+  clip-path: url(#portrait-mask);
 }
 .portrait img,
 .portrait canvas {
@@ -332,9 +338,42 @@ html:has(dialog[open]) {
   object-fit: cover;
   object-position: 50% 45%;
   filter: grayscale(1) contrast(1.07);
+  pointer-events: none;
 }
-.portrait canvas {
+.portrait:disabled {
+  opacity: 1;
+}
+.hero:has(.portrait.playing),
+.portrait.playing {
+  cursor: none;
+}
+.portrait canvas[hidden] {
   display: none;
+}
+/* The recorded pointer is visible only during the opening demonstration. */
+.portrait-cursor {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 3;
+  width: var(--size);
+  height: var(--size);
+  pointer-events: none;
+}
+.portrait-cursor::before {
+  content: '';
+  position: absolute;
+  width: clamp(10px, calc(var(--size) * 0.032), 23px);
+  aspect-ratio: 1;
+  transform-origin: top left;
+  transform: rotate(4deg);
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M1 1V13L4.5 10L7 15L9 14L6.5 9H11Z' stroke='white' fill='%23111'/%3E%3C/svg%3E") center/contain no-repeat;
+}
+.portrait-cursor.cross::before {
+  transform-origin: center;
+  transform: translate(-50%, -50%) rotate(4deg);
+  background: white;
+  clip-path: polygon(45% 0,55% 0,55% 45%,100% 45%,100% 55%,55% 55%,55% 100%,45% 100%,45% 55%,0 55%,0 45%,45% 45%);
 }
 .name {
   position: absolute;
